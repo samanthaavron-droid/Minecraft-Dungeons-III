@@ -53,9 +53,9 @@ public class Bow : Weapon
     private void FireArrow()
     {
         isAttackReleased = false;
-        GameObject Arrow = Instantiate(prefab,new Vector3(entity.transform.position.x - 2f, entity.transform.position.y, entity.transform.position.z), Quaternion.identity);
-        Rigidbody rb = Arrow.GetComponent<Rigidbody>();
-        Arrow arrow = Arrow.GetComponent<Arrow>();
+        GameObject arrowObject = Instantiate(prefab, entity.inventory.arm.transform.position, entity.transform.rotation * Quaternion.Euler(90, 0, 0));
+        Rigidbody rb = arrowObject.GetComponent<Rigidbody>();
+        Arrow arrow = arrowObject.GetComponent<Arrow>();
         arrow.statsRuntime = new(statsTemplate);
         rb.AddForce(entity.transform.forward * strength, ForceMode.Impulse);
         strength = 0f;

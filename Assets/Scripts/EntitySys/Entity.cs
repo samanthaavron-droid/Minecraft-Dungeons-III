@@ -9,7 +9,7 @@ public class Entity : MonoBehaviour
     protected StatsRuntime statsRuntime;
     public StatsRuntime GetStats { get { return statsRuntime; }set { statsRuntime = value; } }
     protected Rigidbody rb;
-    protected Inventory inventory;
+    public Inventory inventory;
     [SerializeField] protected Image healthBar;
     void Start()
     {
