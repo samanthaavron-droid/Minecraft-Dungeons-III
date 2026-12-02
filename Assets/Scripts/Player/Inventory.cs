@@ -11,7 +11,7 @@ public class Inventory : MonoBehaviour
     private int currentSlot;
     public int getCurrentSlot { get { return currentSlot; } }
     [SerializeField] private Transform canvasTransform;
-    [SerializeField] private Transform arm;
+    [SerializeField] public Transform arm;
 
 
     [SerializeField] private InputAction slotNumber = new InputAction("SelectNumber", InputActionType.Button);

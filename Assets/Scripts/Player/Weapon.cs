@@ -36,16 +36,14 @@ public class Weapon : MonoBehaviour
         
     }
 
-    protected void OverlapCircleAllCheck(LayerMask layerMask)
+    protected Collider[] OverlapCircleAllCheck(LayerMask layerMask)
     {
         Collider[] hits = Physics.OverlapSphere(transform.position, statsRuntime.attackRadius, layerMask);
 
         if (hits.Length > 0)
-        { 
-            foreach(Collider hit in hits)
-            {
-                hit.GetComponent<Entity>().TakeDamage(statsRuntime.damage);
-            }
+        {
+            return hits;
         }
+        return null;
     }
 }
