@@ -6,6 +6,7 @@ public class Weapon : MonoBehaviour
     protected StatsRuntime statsRuntime;
     [SerializeField] private StatsTemplate statsTemplate;
     //[SerializeField] TextMeshProUGUI damageTxt;
+    protected Entity entity;
 
     private void Start()
     {
@@ -13,6 +14,7 @@ public class Weapon : MonoBehaviour
         {
             statsRuntime = new(statsTemplate);
         }
+        entity = gameObject.GetComponentInParent<Entity>();
     }
     public void Update()
     {

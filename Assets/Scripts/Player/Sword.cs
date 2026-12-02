@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class Sword : Weapon
 {
-    
     public override void Attack()
     {
         Collider[] hits = OverlapCircleAllCheck(LayerMask.GetMask(statsRuntime.layerMask));
@@ -14,7 +13,7 @@ public class Sword : Weapon
                 
                 Vector2 toTarget = hit.transform.position - transform.position;
 
-                if (Vector2.Angle(transform.forward, toTarget) <= 100 / 2f)
+                if (Vector2.Angle(entity.transform.forward, toTarget) <= 100 / 2f)
                 {
                     hit.GetComponent<Entity>().TakeDamage(statsRuntime.damage);// target is inside the arc
                 }
