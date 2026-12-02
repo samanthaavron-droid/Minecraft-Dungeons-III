@@ -15,7 +15,7 @@ public class Inventory : MonoBehaviour
 
 
     [SerializeField] private InputAction slotNumber = new InputAction("SelectNumber", InputActionType.Button);
-    //[SerializeField] private InputActionReference drop;
+    [SerializeField] private InputActionReference drop;
     void Start()
     {
         player = GetComponent<PlayerBase>();
@@ -72,6 +72,8 @@ public class Inventory : MonoBehaviour
         inventorySlots[currentSlot].itemInHands.GetComponent<Rigidbody>().isKinematic = false;
         inventorySlots[currentSlot].itemInHands.GetComponent<Collider>().enabled = true;
         inventorySlots[currentSlot].itemInHands.transform.SetParent(null);
+        inventorySlots[currentSlot].itemInHands.AddComponent<ItemBody>();
+        inventorySlots[currentSlot].itemInHands.GetComponent<ItemBody>().statsTemplate = player.GetTemplate;
 
         inventorySlots[currentSlot].itemInHands = null;
         inventorySlots[currentSlot].statsRuntime = null;
@@ -104,18 +106,18 @@ public class Inventory : MonoBehaviour
     private void OnEnable()
     {
         slotNumber.Enable();
-        //drop.action.Enable();
+        drop.action.Enable();
 
         slotNumber.performed += OnSelect;
-        //drop.action.performed += DropItem;
+        drop.action.performed += DropItem;
     }
     private void OnDisable()
     {
         slotNumber.Disable();
-        //drop.action.Disable();
+        drop.action.Disable();
 
         slotNumber.canceled -= OnSelect;
-        //drop.action.canceled -= DropItem;
+        drop.action.canceled -= DropItem;
     }
 }
 [System.Serializable]

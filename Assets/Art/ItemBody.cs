@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class ItemBody : MonoBehaviour
 {
-    [SerializeField] private StatsTemplate statsTemplate;
+    public StatsTemplate statsTemplate;
     private Rigidbody rb;
     private bool attract;
     private GameObject player;
-    [SerializeField] private float attractStrength;
+    [SerializeField] private float attractStrength = 20f;
     void Start()
     {
         rb = GetComponent<Rigidbody>();

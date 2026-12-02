@@ -331,6 +331,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   statsTemplate: {fileID: 11400000, guid: 1d03b8eb1e07518499b9509d59f88d88, type: 2}
+  inventory: {fileID: 0}
   healthBar: {fileID: 411304688}
   scoreText: {fileID: 983707767}
   moveDir: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -449,6 +450,7 @@ MonoBehaviour:
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
+  drop: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1001 &305306835
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1779,6 +1781,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBase
   statsTemplate: {fileID: 11400000, guid: c9272366b32685c4fa71ed9f3a13e225, type: 2}
+  inventory: {fileID: 0}
   healthBar: {fileID: 0}
 --- !u!1 &1378971230
 GameObject:

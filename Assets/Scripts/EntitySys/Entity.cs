@@ -6,10 +6,11 @@ using UnityEngine.Windows;
 public class Entity : MonoBehaviour
 {
     [SerializeField] private StatsTemplate statsTemplate;
+    public StatsTemplate GetTemplate { get { return statsTemplate; }  }
     protected StatsRuntime statsRuntime;
     public StatsRuntime GetStats { get { return statsRuntime; }set { statsRuntime = value; } }
     protected Rigidbody rb;
-    public Inventory inventory;
+    [HideInInspector]public Inventory inventory;
     [SerializeField] protected Image healthBar;
     void Start()
     {
