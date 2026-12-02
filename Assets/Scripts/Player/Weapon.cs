@@ -3,16 +3,39 @@ using UnityEngine;
 
 public class Weapon : MonoBehaviour
 {
-    private StatsRuntime statsRuntime;
+    protected StatsRuntime statsRuntime;
     [SerializeField] private StatsTemplate statsTemplate;
-    [SerializeField] TextMeshProUGUI damageTxt;
+    //[SerializeField] TextMeshProUGUI damageTxt;
     
-    void Update()
+    public void Update()
+    {
+        if( statsRuntime.cooldown > 0)
+        {
+            statsRuntime.cooldown -= Time.deltaTime;
+        }
+    }
+    public virtual void Attack()
+    {
+        if (statsRuntime != null) return;
+        
+
+    }
+
+    public virtual void Melee()
     {
         
     }
-    public void Attack()
+
+    protected void OverlapCircleAllCheck(LayerMask layerMask)
     {
-        
+        Collider[] hits = Physics.OverlapSphere(transform.position, statsRuntime.attackRadius, layerMask);
+
+        if (hits.Length > 0)
+        { 
+            foreach(Collider hit in hits)
+            {
+                hit.GetComponent<Entity>().TakeDamage(statsRuntime.damage);
+            }
+        }
     }
 }
