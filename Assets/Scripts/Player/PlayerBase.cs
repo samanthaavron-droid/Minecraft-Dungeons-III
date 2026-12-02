@@ -12,6 +12,7 @@ public class PlayerBase : Entity
     [SerializeField] private InputActionReference jump;
     [SerializeField] private InputActionReference attack;
     [SerializeField] private InputActionReference heal;
+    private bool isHeld;
     protected override void Update()
     {
         if (statsRuntime == null) return;
@@ -82,6 +83,9 @@ public class PlayerBase : Entity
         jump.action.performed += Jump;
         attack.action.performed += AttackTrigger;
         heal.action.performed += Heal;
+
+        attack.action.started += _ => isHeld = true;
+        attack.action.canceled += _ => isHeld = false;
     }
     private void OnDisable()
     {
