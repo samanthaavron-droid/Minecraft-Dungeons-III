@@ -5,7 +5,7 @@ public class Sword : Weapon
     
     public override void Attack()
     {
-        OverlapCircleAllCheck(LayerMask.GetMask("Entity"));
+        OverlapCircleAllCheck(LayerMask.GetMask(statsRuntime.layerMask));
 
         statsRuntime.cooldown = statsRuntime.cooldownTimer;
     }

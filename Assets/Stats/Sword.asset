@@ -24,7 +24,10 @@ MonoBehaviour:
   canMove: 0
   cooldown: 1
   isWeapon: 1
+<<<<<<< Updated upstream
   layerMask: Enemy
+=======
+>>>>>>> Stashed changes
   heal: 0
   coins: 0
   itemName: 
