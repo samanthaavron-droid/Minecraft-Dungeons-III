@@ -17,10 +17,6 @@ public class PlayerBase : Entity
     {
         if (statsRuntime == null) return;
         base.Update();
-
-        var a = attack.action;
-        Debug.Log($"{a.name} | type: {a.type} | expects: {a.expectedControlType} | " +
-                  $"active: {a.activeControl?.path} | pressed: {a.IsPressed()}");
     }
     public bool IsAttackHeld() => attack.action.IsPressed();
     protected override void FixedUpdate()

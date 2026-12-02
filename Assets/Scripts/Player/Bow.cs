@@ -22,9 +22,9 @@ public class Bow : Weapon
     {
         base.Update();
 
-        if (player.IsAttackHeld())
+        if (player.IsAttackHeld() == true)
         {
-            if(temporaryMaxSpeed != 0)
+            if (temporaryMaxSpeed == 0)
             {
                 temporaryMaxSpeed = entity.GetStats.maxSpeed;
                 entity.GetStats.maxSpeed = 0;
@@ -32,8 +32,11 @@ public class Bow : Weapon
         }
         else 
         { 
-            entity.GetStats.maxSpeed = temporaryMaxSpeed;
-            temporaryMaxSpeed = 0;
+            if (temporaryMaxSpeed != 0)
+            {
+                entity.GetStats.maxSpeed = temporaryMaxSpeed;
+                temporaryMaxSpeed = 0;
+            }
         }
     }
 
