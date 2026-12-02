@@ -4,9 +4,12 @@ using UnityEngine.UIElements;
 public class Bow : Weapon
 {
     [SerializeField] private GameObject prefab;
-    public float strength = 3f;
+    public float strength;
+    public float strengthPerSecond;
     PlayerBase player;
     float temporaryMaxSpeed;
+    private bool isAttackReleased;
+
     public override void Attack()
     {
        
@@ -24,10 +27,12 @@ public class Bow : Weapon
 
         if (player.IsAttackHeld() == true)
         {
+            strength += strengthPerSecond * Time.deltaTime;
             if (temporaryMaxSpeed == 0)
             {
                 temporaryMaxSpeed = entity.GetStats.maxSpeed;
                 entity.GetStats.maxSpeed = 0;
+                isAttackReleased = true;
             }
         }
         else 
@@ -37,14 +42,21 @@ public class Bow : Weapon
                 entity.GetStats.maxSpeed = temporaryMaxSpeed;
                 temporaryMaxSpeed = 0;
             }
+
+            if(isAttackReleased == true)
+            {
+                FireArrow();
+            }
         }
     }
 
     private void FireArrow()
     {
+        isAttackReleased = false;
         GameObject Arrow = Instantiate(prefab, entity.transform.position, Quaternion.identity);
         Rigidbody rb = Arrow.GetComponent<Rigidbody>();
 
         rb.AddForce(entity.transform.forward * strength, ForceMode.Impulse);
+        strength = 0f;
     }
 }
