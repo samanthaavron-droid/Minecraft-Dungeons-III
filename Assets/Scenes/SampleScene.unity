@@ -329,10 +329,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   statsTemplate: {fileID: 11400000, guid: 1d03b8eb1e07518499b9509d59f88d88, type: 2}
   healthBar: {fileID: 411304688}
+  scoreText: {fileID: 983707767}
   moveDir: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   jump: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   attack: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  scoreText: {fileID: 983707767}
+  heal: {fileID: -2185481485913320682, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!33 &289333667
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -395,8 +396,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42aad0dfd1340bc42bfd3c751865b1ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
-  statsTemplate: {fileID: 11400000, guid: 1d03b8eb1e07518499b9509d59f88d88, type: 2}
-  heal: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  canvasTransform: {fileID: 0}
+  slotNumber:
+    m_Name: Slot Number
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 9ff7cf30-b08f-4f6b-bd9e-dc8da447287a
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 237d544d-e9df-4dac-9542-9920e50d9270
+      m_Path: <Keyboard>/1
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Slot Number
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 960daa2f-b676-4540-8aa9-d379dd6fa0b9
+      m_Path: <Keyboard>/2
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Slot Number
+      m_Flags: 0
+    - m_Name: 
+      m_Id: b7c5b330-1c91-4d0a-ad2b-1ea586263013
+      m_Path: <Keyboard>/3
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Slot Number
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1365,6 +1399,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Floor
   statsTemplate: {fileID: 11400000, guid: 075daf1b4e82fa64bbba7e178c7be3ca, type: 2}
+  isLava: 0
 --- !u!54 &1193387240
 Rigidbody:
   m_ObjectHideFlags: 0

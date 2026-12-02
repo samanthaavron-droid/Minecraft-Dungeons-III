@@ -3,8 +3,6 @@ using UnityEngine;
 public class ItemBody : MonoBehaviour
 {
     [SerializeField] private StatsTemplate statsTemplate;
-    private StatsRuntime statsRuntime;
-    public StatsRuntime GetStats { get { return statsRuntime; } }
     private Rigidbody rb;
     private bool attract;
     private GameObject player;
@@ -12,9 +10,6 @@ public class ItemBody : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-
-        if (statsTemplate != null)
-            statsRuntime = new(statsTemplate);
     }
     void Update()
     {
@@ -34,9 +29,17 @@ public class ItemBody : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            collision.gameObject.GetComponent<Inventory>().AddItem(statsRuntime);
+            Inventory inv = collision.gameObject.GetComponent<Inventory>();
+            if (inv.FreeSlots() == true)
+            {
+                inv.AddItem(statsTemplate);
 
-            Destroy(gameObject);
+                Destroy(gameObject);
+            } else
+            {
+                attract = false;
+                rb.useGravity = true;
+            }            
         }
     }
     private void AttractToPlayer()

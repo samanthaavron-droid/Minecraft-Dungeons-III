@@ -28,6 +28,8 @@ public class StatsRuntime
     public int coins {  get; set; }
     public bool isWeapon { get; set; }
     public string itemName {  get; set; }
+    public GameObject prefab { get; set; }
+    public GameObject icon { get; set; }
     public StatsRuntime(StatsTemplate s) //creates the active stats from template
     {
         hp = s.hp;
@@ -47,5 +49,7 @@ public class StatsRuntime
         coins = s.coins;
         isWeapon = s.isWeapon;
         itemName = s.itemName;
+        prefab = s.prefab;
+        icon = s.icon;
     }
 }
