@@ -9,7 +9,7 @@ public class Weapon : MonoBehaviour
     protected Entity entity;
 
 
-    private void Start()
+    protected virtual void Start()
     {
         if (statsTemplate != null)
         {
@@ -17,7 +17,7 @@ public class Weapon : MonoBehaviour
         }
         entity = gameObject.GetComponentInParent<Entity>();
     }
-    public void Update()
+    public virtual void Update()
     {
         if( statsRuntime.cooldown > 0)
         {
@@ -56,6 +56,5 @@ public class Weapon : MonoBehaviour
         RaycastHit hit;
         if (Physics.Raycast(entity.transform.position, entity.transform.forward, out hit, statsRuntime.attackRadius, layerMask)) return hit.collider;
         return null;
-        //Collider hit = Physics.Raycast(entity.transform.position, entity.transform.forward, statsRuntime.attackRadius, layerMask);
     }
 }

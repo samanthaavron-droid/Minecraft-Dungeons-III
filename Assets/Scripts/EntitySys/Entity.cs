@@ -7,7 +7,7 @@ public class Entity : MonoBehaviour
 {
     [SerializeField] private StatsTemplate statsTemplate;
     protected StatsRuntime statsRuntime;
-    public StatsRuntime GetStats { get { return statsRuntime; } }
+    public StatsRuntime GetStats { get { return statsRuntime; }set { statsRuntime = value; } }
     protected Rigidbody rb;
     protected Inventory inventory;
     [SerializeField] protected Image healthBar;
