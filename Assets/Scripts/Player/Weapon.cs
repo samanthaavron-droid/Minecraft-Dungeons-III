@@ -8,6 +8,7 @@ public class Weapon : MonoBehaviour
     //[SerializeField] TextMeshProUGUI damageTxt;
     protected Entity entity;
 
+
     private void Start()
     {
         if (statsTemplate != null)
@@ -40,6 +41,7 @@ public class Weapon : MonoBehaviour
 
     protected Collider[] OverlapCircleAllCheck(LayerMask layerMask)
     {
+
         Collider[] hits = Physics.OverlapSphere(transform.position, statsRuntime.attackRadius, layerMask);
 
         if (hits.Length > 0)
@@ -47,5 +49,13 @@ public class Weapon : MonoBehaviour
             return hits;
         }
         return null;
+    }
+
+    protected Collider BowAttack(LayerMask layerMask)
+    {
+        RaycastHit hit;
+        if (Physics.Raycast(entity.transform.position, entity.transform.forward, out hit, statsRuntime.attackRadius, layerMask)) return hit.collider;
+        return null;
+        //Collider hit = Physics.Raycast(entity.transform.position, entity.transform.forward, statsRuntime.attackRadius, layerMask);
     }
 }
