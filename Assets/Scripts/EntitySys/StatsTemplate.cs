@@ -17,6 +17,7 @@ public class StatsTemplate : ScriptableObject
     public float attackRadius;
     public bool canMove;
     public float cooldown;
+    public bool isWeapon;
     [Header("Item")]
     public float heal;
     public int coins;

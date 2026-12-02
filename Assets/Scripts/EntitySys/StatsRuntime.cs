@@ -23,6 +23,7 @@ public class StatsRuntime
     public float attackRadius { get; set; }
     public float cooldown { get; set;  }
     public float cooldownTimer { get; set; }
+    public bool isWeapon { get; set; }
 
     public float heal { get; set; }
     public int coins {  get; set; }
@@ -49,5 +50,6 @@ public class StatsRuntime
         itemName = s.itemName;
         prefab = s.prefab;
         icon = s.icon;
+        isWeapon = s.isWeapon;
     }
 }

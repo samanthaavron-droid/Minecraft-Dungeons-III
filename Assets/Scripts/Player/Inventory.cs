@@ -7,8 +7,9 @@ using static UnityEngine.Rendering.DebugUI;
 public class Inventory : MonoBehaviour
 {
     private PlayerBase player;
-    private List<InventorySlot> inventorySlots;
+    public List<InventorySlot> inventorySlots;
     private int currentSlot;
+    public int getCurrentSlot { get { return currentSlot; } }
     [SerializeField] private Transform canvasTransform;
     [SerializeField] private Transform arm;
 
@@ -64,6 +65,11 @@ public class Inventory : MonoBehaviour
         inventorySlots[slot].itemInHands = Instantiate(inventorySlots[slot].statsRuntime.prefab, arm.position, Quaternion.identity, arm);
         inventorySlots[slot].itemInHands.GetComponent<Rigidbody>().isKinematic = true;
         inventorySlots[slot].itemInHands.GetComponent<Collider>().enabled = false;
+
+        if (inventorySlots[slot].statsRuntime.isWeapon == true)
+        {
+            inventorySlots[slot].weapon = inventorySlots[slot].itemInHands.GetComponent<Weapon>();
+        }
 
     }
     private void DropItem(InputAction.CallbackContext context)
@@ -126,4 +132,5 @@ public class InventorySlot
     public Transform iconSlot;
     public GameObject icon;
     public GameObject itemInHands;
+    public Weapon weapon;
 }
