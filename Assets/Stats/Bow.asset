@@ -20,7 +20,7 @@ MonoBehaviour:
   acceleration: 0
   deceleration: 0
   damage: 15
-  attackRadius: 4
+  attackRadius: 7
   canMove: 0
   cooldown: 1
   isWeapon: 1

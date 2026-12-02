@@ -107,7 +107,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bow
   statsTemplate: {fileID: 11400000, guid: c77ca3a5206e4ae44b50d326ccf7d349, type: 2}
   prefab: {fileID: 4172288809770521921, guid: 36b6e2bc17b625e4499241433ee2504e, type: 3}
-  strength: 3
+  strength: 0
+  strengthPerSecond: 10
 --- !u!136 &8054197821463896808
 CapsuleCollider:
   m_ObjectHideFlags: 0
