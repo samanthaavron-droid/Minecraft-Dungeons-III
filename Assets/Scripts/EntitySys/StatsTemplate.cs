@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 [CreateAssetMenu(fileName = "StatsTemplate", menuName = "Scriptable Objects/Stats Template")]
 
 public class StatsTemplate : ScriptableObject
@@ -16,9 +17,11 @@ public class StatsTemplate : ScriptableObject
     public float attackRadius;
     public bool canMove;
     public float cooldown;
+    public bool isWeapon;
     [Header("Item")]
     public float heal;
     public int coins;
-    public bool isWeapon;
     public string itemName;
+    public GameObject prefab;
+    public GameObject icon;
 }

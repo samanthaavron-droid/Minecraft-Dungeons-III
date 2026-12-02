@@ -1,13 +1,16 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static Unity.Collections.Unicode;
 
 public class PlayerBase : Entity
 {
+    [SerializeField] private TextMeshProUGUI scoreText;
+
     [SerializeField] private InputActionReference moveDir;
     [SerializeField] private InputActionReference jump;
     [SerializeField] private InputActionReference attack;
-    [SerializeField] private TextMeshProUGUI scoreText;
+    [SerializeField] private InputActionReference heal;
     protected override void Update()
     {
         if (statsRuntime == null) return;
@@ -41,7 +44,15 @@ public class PlayerBase : Entity
     }
     private void AttackTrigger(InputAction.CallbackContext context)
     {
-        base.Attack();
+        inventory.inventorySlots[inventory.getCurrentSlot].weapon.Attack();
+    }
+    private void Heal(InputAction.CallbackContext context)
+    {
+        if (statsRuntime == null || statsRuntime.cooldownTimer > 0) return;
+
+        TakeDamage(-statsRuntime.heal);
+
+        statsRuntime.cooldownTimer = statsRuntime.cooldown;
     }
     protected override void Die()
     {
@@ -52,21 +63,27 @@ public class PlayerBase : Entity
 #endif
         Application.Quit();
     }
+
+
     private void OnEnable()
     {
         moveDir.action.Enable();
         jump.action.Enable();
         attack.action.Enable();
+        heal.action.Enable();
 
         jump.action.performed += Jump;
         attack.action.performed += AttackTrigger;
+        heal.action.performed += Heal;
     }
     private void OnDisable()
     {
         moveDir.action.Disable();
         jump.action.Disable();
+        heal.action.Disable();
 
         jump.action.canceled -= Jump;
         attack.action.canceled -= AttackTrigger;
+        heal.action.canceled -= Heal;
     }
 }
