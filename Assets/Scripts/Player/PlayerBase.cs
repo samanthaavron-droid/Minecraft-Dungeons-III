@@ -1,4 +1,5 @@
 using TMPro;
+using UnityEditor.Timeline.Actions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static Unity.Collections.Unicode;
@@ -14,9 +15,9 @@ public class PlayerBase : Entity
     protected override void Update()
     {
         if (statsRuntime == null) return;
-
         base.Update();
     }
+    public bool IsAttackHeld() => attack.action.IsPressed();
     protected override void FixedUpdate()
     {
         if (statsRuntime == null) return;

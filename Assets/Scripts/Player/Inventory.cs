@@ -19,13 +19,6 @@ public class Inventory : MonoBehaviour
     void Start()
     {
         player = GetComponent<PlayerBase>();
-        inventorySlots = new();
-
-        for (int i = 0; i < 3; i++) //assigning empty slots
-        {
-            InventorySlot slot = new();
-            inventorySlots.Add(slot);
-        }
     }
     private void HighlightCurrentSlot() //making current slot visible
     {
