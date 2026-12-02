@@ -20,7 +20,6 @@ public class StatsTemplate : ScriptableObject
     [Header("Item")]
     public float heal;
     public int coins;
-    public bool isWeapon;
     public string itemName;
     public GameObject prefab;
     public GameObject icon;

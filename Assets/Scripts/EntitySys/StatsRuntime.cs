@@ -26,7 +26,6 @@ public class StatsRuntime
 
     public float heal { get; set; }
     public int coins {  get; set; }
-    public bool isWeapon { get; set; }
     public string itemName {  get; set; }
     public GameObject prefab { get; set; }
     public GameObject icon { get; set; }
@@ -47,7 +46,6 @@ public class StatsRuntime
         goForAttackRadius = s.goForAttackRadius;
         heal = s.heal;
         coins = s.coins;
-        isWeapon = s.isWeapon;
         itemName = s.itemName;
         prefab = s.prefab;
         icon = s.icon;
