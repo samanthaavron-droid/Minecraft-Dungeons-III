@@ -8,6 +8,7 @@ public class Sword : Weapon
         OverlapCircleAllCheck(LayerMask.GetMask("Entity"));
 
         statsRuntime.cooldown = statsRuntime.cooldownTimer;
+        Debug.Log("I attacked");
     }
 
 }

@@ -18,7 +18,10 @@ public class Weapon : MonoBehaviour
     {
         if (statsRuntime != null) return;
         
-
+        if(statsRuntime.cooldown < 0)
+        {
+            return;
+        }
     }
 
     public virtual void Melee()
