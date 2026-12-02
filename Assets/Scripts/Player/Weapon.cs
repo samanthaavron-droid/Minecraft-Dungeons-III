@@ -1,15 +1,17 @@
+using TMPro;
 using UnityEngine;
 
 public class Weapon : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private StatsRuntime statsRuntime;
+    [SerializeField] private StatsTemplate statsTemplate;
+    [SerializeField] TextMeshProUGUI damageTxt;
+    
+    void Update()
     {
         
     }
-
-    // Update is called once per frame
-    void Update()
+    public void Attack()
     {
         
     }
