@@ -397,6 +397,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42aad0dfd1340bc42bfd3c751865b1ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  inventorySlots: []
   canvasTransform: {fileID: 232531465}
   arm: {fileID: 426168805}
   slotNumber:
@@ -433,7 +434,6 @@ MonoBehaviour:
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
-  drop: {fileID: 0}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0

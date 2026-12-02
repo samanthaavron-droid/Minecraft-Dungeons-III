@@ -6,7 +6,14 @@ public class Weapon : MonoBehaviour
     protected StatsRuntime statsRuntime;
     [SerializeField] private StatsTemplate statsTemplate;
     //[SerializeField] TextMeshProUGUI damageTxt;
-    
+
+    private void Start()
+    {
+        if (statsTemplate != null)
+        {
+            statsRuntime = new(statsTemplate);
+        }
+    }
     public void Update()
     {
         if( statsRuntime.cooldown > 0)
@@ -16,9 +23,9 @@ public class Weapon : MonoBehaviour
     }
     public virtual void Attack()
     {
-        if (statsRuntime != null) return;
+        if (statsRuntime == null) return;
         
-        if(statsRuntime.cooldown < 0)
+        if (statsRuntime.cooldown > 0)
         {
             return;
         }

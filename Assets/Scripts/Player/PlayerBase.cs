@@ -44,6 +44,8 @@ public class PlayerBase : Entity
     }
     private void AttackTrigger(InputAction.CallbackContext context)
     {
+        if (inventory.inventorySlots[inventory.getCurrentSlot].weapon == null) return;
+
         inventory.inventorySlots[inventory.getCurrentSlot].weapon.Attack();
     }
     private void Heal(InputAction.CallbackContext context)

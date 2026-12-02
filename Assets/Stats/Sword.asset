@@ -23,6 +23,8 @@ MonoBehaviour:
   attackRadius: 2
   canMove: 0
   cooldown: 1
+  isWeapon: 1
+  layerMask: Enemy
   heal: 0
   coins: 0
   itemName: 

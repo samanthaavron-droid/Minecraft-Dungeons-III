@@ -81,7 +81,10 @@ public class Entity : MonoBehaviour
         //Debug.Log("I attacked");
 
     }
-    protected virtual void Die() { }
+    protected virtual void Die()
+    {
+        Destroy(gameObject);
+    }
     private void OnCollisionEnter(Collision collision) //determines the distance from center of the object to the floor for jumps
     {
         if (statsRuntime == null) return;
