@@ -402,15 +402,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
   inventorySlots:
-  - iconSlot: {fileID: 340776004}
+  - statsTemplate: {fileID: 0}
+    iconSlot: {fileID: 340776004}
     icon: {fileID: 0}
     itemInHands: {fileID: 0}
     weapon: {fileID: 0}
-  - iconSlot: {fileID: 1389579410}
+  - statsTemplate: {fileID: 0}
+    iconSlot: {fileID: 1389579410}
     icon: {fileID: 0}
     itemInHands: {fileID: 0}
     weapon: {fileID: 0}
-  - iconSlot: {fileID: 1378971231}
+  - statsTemplate: {fileID: 0}
+    iconSlot: {fileID: 1378971231}
     icon: {fileID: 0}
     itemInHands: {fileID: 0}
     weapon: {fileID: 0}
@@ -2172,7 +2175,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71d2d284714f5ba4dad2c42a088549b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemBody
-  statsTemplate: {fileID: 11400000, guid: c77ca3a5206e4ae44b50d326ccf7d349, type: 2}
+  statsTemplate: {fileID: 11400000, guid: d5494eb4132b0b8489197eada9261adc, type: 2}
   attractStrength: 20
 --- !u!1001 &1990270495
 PrefabInstance:
