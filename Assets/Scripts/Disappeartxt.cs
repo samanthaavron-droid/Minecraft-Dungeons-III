@@ -5,12 +5,12 @@ using UnityEngine;
 
 public class Disappeartxt : MonoBehaviour
 {
-    private TMP_Text text;
+    public TMP_Text text;
     private float lifetime = 1f;
     private float riseSpeed = 1.5f;
     private float timer;
 
-    public void Init(string value) => text.text = value;
+    
     
     void Start()
     {

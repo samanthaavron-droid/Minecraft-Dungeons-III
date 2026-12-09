@@ -59,9 +59,8 @@ public class Weapon : MonoBehaviour
         txt.text = damage.ToString();
         text.transform.rotation = Quaternion.Euler(60f, 0f, 0f);
 
-        text.GetComponent <Disappeartxt>();
-       // var ft = Instantiate(txt, offset, Quaternion.identity).GetComponent<Disappeartxt>();
-       //ft.Init("-12");
+        text.GetComponent<Disappeartxt>().text = damageTxt.GetComponent<TMP_Text>();
+       
         
     }
 
