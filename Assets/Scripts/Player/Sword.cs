@@ -10,7 +10,6 @@ public class Sword : Weapon
         {
             foreach (Collider hit in hits)
             {
-                
                 Vector2 toTarget = hit.transform.position - transform.position;
 
                 if (Vector2.Angle(entity.transform.forward, toTarget) <= 100 / 2f)

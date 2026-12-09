@@ -6,8 +6,11 @@ public class ItemBody : MonoBehaviour
     public StatsTemplate statsTemplate;
     [SerializeField] private Rigidbody rb;
     private bool attract;
-    private GameObject player;
+    [HideInInspector] public GameObject player;
     [SerializeField] private float attractStrength = 20f;
+    [SerializeField] private float pickUpDistance = 1f;
+    [SerializeField] private float rotateSpeed = 10f;
+    private float angle;
     void Start()
     {
         if (rb == null)
@@ -17,6 +20,10 @@ public class ItemBody : MonoBehaviour
     {
         if (attract)
             AttractToPlayer();
+
+        if (player != null)
+            AddToInventory();
+
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -27,29 +34,34 @@ public class ItemBody : MonoBehaviour
             attract = true;
         }
     }
+    //void FixedUpdate()
+    //{
+    //    angle = (angle + rotateSpeed * Time.fixedDeltaTime) % 360f;
+
+    //    rb.MoveRotation(Quaternion.Euler(90f, angle, 0f));
+
+    //    if (rb.linearVelocity.magnitude > 0)
+    //    {
+    //        rb.linearVelocity = new Vector3();
+    //    }
+    //}
     private void AddToInventory()
     {
-        if (Vector3.Distance(transform.position, player.transform.position) < 1f)
+        if (Vector3.Distance(transform.position, player.transform.position) < pickUpDistance)
         {
-
-        } 
-    }
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            Inventory inv = collision.gameObject.GetComponent<Inventory>();
+            Inventory inv = player.GetComponent<Inventory>();
             if (inv.FreeSlots() == true)
             {
                 inv.AddItem(statsTemplate);
 
                 Destroy(gameObject);
-            } else
+            }
+            else
             {
                 attract = false;
                 rb.useGravity = true;
-            }            
-        }
+            }
+        } 
     }
     private void AttractToPlayer()
     {

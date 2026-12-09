@@ -83,6 +83,7 @@ public class Inventory : MonoBehaviour
 
         inventorySlots[currentSlot].itemInHands.transform.SetParent(null);
 
+        inventorySlots[currentSlot].itemInHands.GetComponent<ItemBody>().player = this.gameObject;
         inventorySlots[currentSlot].itemInHands = null;
         inventorySlots[currentSlot].statsRuntime = null;
         inventorySlots[currentSlot].statsTemplate = null;
