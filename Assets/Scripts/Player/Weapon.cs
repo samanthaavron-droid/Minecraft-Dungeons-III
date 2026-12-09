@@ -5,7 +5,7 @@ public class Weapon : MonoBehaviour
 {
     protected StatsRuntime statsRuntime;
     [SerializeField] protected StatsTemplate statsTemplate;
-    //[SerializeField] TextMeshProUGUI damageTxt;
+    public TextMeshProUGUI damageTxt;
     protected Entity entity;
 
 
