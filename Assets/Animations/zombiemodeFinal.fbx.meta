@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: d43054f69e46ab14d9880422487b7ec7
+guid: c0d4ae97710cdb9478b833123eec3461
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
@@ -32,7 +32,7 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: IDLE2
+      name: IDLE
       takeName: Armature.004|Armature.001Action
       internalID: -9027478188125155498
       firstFrame: 0
@@ -94,7 +94,7 @@ ModelImporter:
       takeName: Armature.004|Armature.003Action
       internalID: -8202691109779532850
       firstFrame: 0
-      lastFrame: 95
+      lastFrame: 72
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -119,11 +119,40 @@ ModelImporter:
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 0
     - serializedVersion: 16
-      name: IDLE1
+      name: IDLE2
       takeName: Armature.004|Armature.004Action
       internalID: -5669740592792570897
       firstFrame: 0
       lastFrame: 114
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: STAGGER
+      takeName: Armature.004|Armature.005Action
+      internalID: 2200778306023475783
+      firstFrame: 0
+      lastFrame: 59
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
