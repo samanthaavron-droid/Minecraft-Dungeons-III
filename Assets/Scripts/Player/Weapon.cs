@@ -33,18 +33,16 @@ public class Weapon : MonoBehaviour
             return;
         }
     }
-
-    public virtual void Melee()
+    public virtual Collider AttackCheck()
     {
-        
+        return null;
     }
-
     protected Collider[] OverlapCircleAllCheck(LayerMask layerMask)
     {
 
         Collider[] hits = Physics.OverlapSphere(transform.position, statsRuntime.attackRadius, layerMask);
 
-        if (hits.Length > 0)
+        if (hits.Length > 0 || hits != null)
         {
             return hits;
         }

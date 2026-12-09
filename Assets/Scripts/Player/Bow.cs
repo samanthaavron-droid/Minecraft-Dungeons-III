@@ -1,18 +1,30 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 public class Bow : Weapon
 {
     [SerializeField] private GameObject prefab;
-    public float strength;
-    public float strengthPerSecond;
-    PlayerBase player;
+    private float strength;
+    [SerializeField] private float strengthPerSecond;
+    private PlayerBase player;
     float temporaryMaxSpeed;
     private bool isAttackReleased;
-
-    public override void Attack()
+    [HideInInspector] public bool isHeld;
+    public override void Attack() //for enemies
     {
-       
+        if (statsRuntime.cooldown > 0) return;
+
+        isHeld = true;
+        BowString();
+        StartCoroutine(Timer());
+        statsRuntime.cooldown = statsRuntime.cooldownTimer;
+    }
+    private IEnumerator Timer()
+    {
+        yield return new WaitForSeconds(3f);
+        isHeld = false;
+        BowString();
     }
     protected override void Start()
     {
@@ -25,7 +37,16 @@ public class Bow : Weapon
     {
         base.Update();
 
-        if (player.IsAttackHeld() == true)
+        if (player != null)
+        {
+            isHeld = player.IsAttackHeld();
+        }
+
+        BowString();
+    }
+    private void BowString()
+    {
+        if (isHeld == true)
         {
             strength += strengthPerSecond * Time.deltaTime;
             if (temporaryMaxSpeed == 0)
@@ -35,27 +56,45 @@ public class Bow : Weapon
                 isAttackReleased = true;
             }
         }
-        else 
-        { 
+        else
+        {
             if (temporaryMaxSpeed != 0)
             {
                 entity.GetStats.maxSpeed = temporaryMaxSpeed;
                 temporaryMaxSpeed = 0;
             }
 
-            if(isAttackReleased == true)
+            if (isAttackReleased == true)
             {
                 FireArrow();
             }
         }
     }
+    public override Collider AttackCheck()
+    {
+        Collider[] hits = OverlapCircleAllCheck(LayerMask.GetMask(statsRuntime.layerMask));
+
+        if (hits == null || hits.Length == 0) return null;
+
+        foreach (var hit in hits)
+        {
+            if (Physics.Raycast(entity.transform.position, hit.transform.position - entity.transform.position, statsRuntime.attackRadius, LayerMask.GetMask(statsRuntime.layerMask)))
+            {
+                return hit;
+            }
+        }
+        return null;
+    }
 
     private void FireArrow()
     {
         isAttackReleased = false;
-        GameObject arrowObject = Instantiate(prefab, entity.inventory.arm.transform.position, entity.transform.rotation * Quaternion.Euler(90, 0, 0));
+        Vector3 offset = entity.transform.TransformPoint(new Vector3(0, 0, 1f));
+
+        GameObject arrowObject = Instantiate(prefab, offset, entity.transform.rotation * Quaternion.Euler(90, 0, 0));
         Rigidbody rb = arrowObject.GetComponent<Rigidbody>();
         Arrow arrow = arrowObject.GetComponent<Arrow>();
+
         arrow.statsRuntime = new(statsTemplate);
         rb.AddForce(entity.transform.forward * strength, ForceMode.Impulse);
         strength = 0f;

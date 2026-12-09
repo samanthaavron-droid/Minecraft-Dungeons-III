@@ -61,10 +61,7 @@ public class Inventory : MonoBehaviour
         inventorySlots[slot].itemInHands.GetComponent<Rigidbody>().isKinematic = true;
         inventorySlots[slot].itemInHands.GetComponent<Collider>().enabled = false;
 
-        if (inventorySlots[slot].statsRuntime.isWeapon == true)
-        {
-            inventorySlots[slot].weapon = inventorySlots[slot].itemInHands.GetComponent<Weapon>();
-        }
+         inventorySlots[slot].weapon = inventorySlots[slot].itemInHands.GetComponent<Weapon>();
 
     }
     private void DropItem(InputAction.CallbackContext context)
