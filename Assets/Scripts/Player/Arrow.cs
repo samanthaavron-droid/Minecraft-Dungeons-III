@@ -4,11 +4,11 @@ public class Arrow : MonoBehaviour
 {
     public StatsRuntime statsRuntime;
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if(collision.gameObject.layer == LayerMask.GetMask(statsRuntime.layerMask))
+        if (other.CompareTag(statsRuntime.layerMask))
         {
-            collision.gameObject.GetComponent<Entity>().TakeDamage(statsRuntime.damage);
+            other.gameObject.GetComponent<Entity>().TakeDamage(statsRuntime.damage);
 
             Destroy(gameObject);
         }

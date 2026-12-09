@@ -46,7 +46,8 @@ public class EnemyBase : Entity
     }
     private void AdjustRotation(Collider player)
     {
-        //transform.rotation = new Vector3(player.transform.position.x - transform.position.x, player.transform.position.y - transform.position.y, player.transform.position.z - transform.position.z);
+        Vector3 direction = new Vector3(player.transform.position.x - transform.position.x, 0f, player.transform.position.z - transform.position.z);
+        transform.rotation = Quaternion.LookRotation(direction);
     }
     private static readonly Vector2[] Directions =
     {

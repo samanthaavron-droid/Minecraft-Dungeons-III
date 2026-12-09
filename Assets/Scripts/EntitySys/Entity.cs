@@ -65,7 +65,7 @@ public class Entity : MonoBehaviour
         {
             statsRuntime.movementDir = input.normalized;
             float rotation = Mathf.Atan2(statsRuntime.movementDir.x, statsRuntime.movementDir.y) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(0f, rotation, 0f);
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0f, rotation, 0f), 10f * Time.deltaTime);
         }
 
         float rate = moving ? statsRuntime.accerelation : statsRuntime.deceleration;
@@ -76,11 +76,7 @@ public class Entity : MonoBehaviour
         rb.linearVelocity = new Vector3(statsRuntime.movementDir.x * statsRuntime.currentSpeed, rb.linearVelocity.y, statsRuntime.movementDir.y * statsRuntime.currentSpeed);
     }
     protected virtual void Roll() { }
-    protected virtual void Attack()
-    {
-        //Debug.Log("I attacked");
-
-    }
+    protected virtual void Attack() { }
     protected virtual void Die()
     {
         Destroy(gameObject);

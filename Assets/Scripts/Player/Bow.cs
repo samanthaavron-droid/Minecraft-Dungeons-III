@@ -14,7 +14,6 @@ public class Bow : Weapon
     public override void Attack() //for enemies
     {
         if (statsRuntime.cooldown > 0) return;
-
         isHeld = true;
         BowString();
         StartCoroutine(Timer());
@@ -22,7 +21,7 @@ public class Bow : Weapon
     }
     private IEnumerator Timer()
     {
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(1f);
         isHeld = false;
         BowString();
     }
