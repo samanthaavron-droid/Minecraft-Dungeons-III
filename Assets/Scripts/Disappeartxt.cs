@@ -27,7 +27,7 @@ public class Disappeartxt : MonoBehaviour
     {
         timer += Time.deltaTime;
         transform.position += Vector3.up * riseSpeed * Time.deltaTime;
-        text.alpha = 1f - timer / lifetime;
+        //text.alpha = 1f - timer / lifetime;
         if (timer >= lifetime) Destroy(gameObject);
     }
 }
