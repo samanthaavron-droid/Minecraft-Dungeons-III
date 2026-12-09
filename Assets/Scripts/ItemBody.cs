@@ -7,14 +7,23 @@ public class ItemBody : MonoBehaviour
     [SerializeField] private Rigidbody rb;
     private bool attract;
     [HideInInspector] public GameObject player;
+    [SerializeField] private Transform visual;
     [SerializeField] private float attractStrength = 20f;
-    [SerializeField] private float pickUpDistance = 1f;
-    [SerializeField] private float rotateSpeed = 10f;
-    private float angle;
+    [SerializeField] private float pickUpDistance = 1.5f;
+    [SerializeField] private float rotateSpeed = 45f;
     void Start()
     {
         if (rb == null)
             rb = GetComponent<Rigidbody>();
+
+        if (visual == null)
+        {
+            Weapon weapon = GetComponent<Weapon>();
+            if (weapon != null)
+            {
+                visual = weapon.visual;
+            }
+        }
     }
     void Update()
     {
@@ -24,6 +33,8 @@ public class ItemBody : MonoBehaviour
         if (player != null)
             AddToInventory();
 
+        if (visual != null)
+            visual.Rotate(0f, rotateSpeed * Time.deltaTime, 0f, Space.World);
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -34,17 +45,6 @@ public class ItemBody : MonoBehaviour
             attract = true;
         }
     }
-    //void FixedUpdate()
-    //{
-    //    angle = (angle + rotateSpeed * Time.fixedDeltaTime) % 360f;
-
-    //    rb.MoveRotation(Quaternion.Euler(90f, angle, 0f));
-
-    //    if (rb.linearVelocity.magnitude > 0)
-    //    {
-    //        rb.linearVelocity = new Vector3();
-    //    }
-    //}
     private void AddToInventory()
     {
         if (Vector3.Distance(transform.position, player.transform.position) < pickUpDistance)

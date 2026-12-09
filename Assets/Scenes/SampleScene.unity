@@ -2417,7 +2417,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemBody
   statsTemplate: {fileID: 11400000, guid: d5494eb4132b0b8489197eada9261adc, type: 2}
-  rb: {fileID: 0}
+  rb: {fileID: 1923622436}
   player: {fileID: 0}
   attractStrength: 20
   pickUpDistance: 1
