@@ -57,29 +57,37 @@ public class Inventory : MonoBehaviour
         
         //spawning icon and item in hands
         //inventorySlots[slot].icon = Instantiate(inventorySlots[slot].statsRuntime.icon, inventorySlots[slot].iconSlot.position, Quaternion.identity, canvasTransform);
-        inventorySlots[slot].itemInHands = Instantiate(inventorySlots[slot].statsRuntime.prefab, arm.position, Quaternion.identity, arm);
-        inventorySlots[slot].itemInHands.GetComponent<Rigidbody>().isKinematic = true;
-        inventorySlots[slot].itemInHands.GetComponent<Collider>().enabled = false;
+        inventorySlots[slot].itemInHands = Instantiate(inventorySlots[slot].statsRuntime.prefab, arm.position, arm.rotation * inventorySlots[slot].statsRuntime.prefab.transform.rotation, arm);
 
-        if (inventorySlots[slot].statsRuntime.isWeapon == true)
-        {
-            inventorySlots[slot].weapon = inventorySlots[slot].itemInHands.GetComponent<Weapon>();
-        }
+        inventorySlots[slot].rb = inventorySlots[slot].itemInHands.GetComponent<Rigidbody>();
+        inventorySlots[slot].rb.isKinematic = true;
+
+        inventorySlots[slot].collider = inventorySlots[slot].itemInHands.GetComponent<Collider>();
+        inventorySlots[slot].collider.enabled = false;
+
+        inventorySlots[slot].weapon = inventorySlots[slot].itemInHands.GetComponent<Weapon>();
 
     }
     private void DropItem(InputAction.CallbackContext context)
     {
         if (inventorySlots[currentSlot].itemInHands == null) return;
 
-        inventorySlots[currentSlot].itemInHands.GetComponent<Rigidbody>().isKinematic = false;
-        inventorySlots[currentSlot].itemInHands.GetComponent<Collider>().enabled = true;
-        inventorySlots[currentSlot].itemInHands.transform.SetParent(null);
+        inventorySlots[currentSlot].rb.isKinematic = false;
         inventorySlots[currentSlot].itemInHands.AddComponent<ItemBody>();
         inventorySlots[currentSlot].itemInHands.GetComponent<ItemBody>().statsTemplate = inventorySlots[currentSlot].statsTemplate;
+
+        inventorySlots[currentSlot].itemInHands.transform.localPosition = new Vector3(0f, 0f, 1f);
+
+        inventorySlots[currentSlot].rb.AddForce(transform.forward * 5f, ForceMode.Impulse);
+        inventorySlots[currentSlot].collider.enabled = true;
+
+        inventorySlots[currentSlot].itemInHands.transform.SetParent(null);
 
         inventorySlots[currentSlot].itemInHands = null;
         inventorySlots[currentSlot].statsRuntime = null;
         inventorySlots[currentSlot].statsTemplate = null;
+        inventorySlots[currentSlot].rb = null;
+        inventorySlots[currentSlot].collider = null;
 
         //if (inventorySlots[slot].icon != null) //removes the icon
         //{
@@ -132,4 +140,6 @@ public class InventorySlot
     public GameObject icon;
     public GameObject itemInHands;
     public Weapon weapon;
+    public Rigidbody rb;
+    public Collider collider;
 }

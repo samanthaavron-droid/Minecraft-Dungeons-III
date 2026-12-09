@@ -20,10 +20,9 @@ MonoBehaviour:
   acceleration: 0
   deceleration: 0
   damage: 15
-  attackRadius: 7
+  attackRadius: 10
   canMove: 0
   cooldown: 1
-  isWeapon: 1
   layerMask: Enemy
   heal: 0
   coins: 0

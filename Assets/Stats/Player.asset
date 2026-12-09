@@ -23,9 +23,9 @@ MonoBehaviour:
   attackRadius: 0
   canMove: 0
   cooldown: 0
+  layerMask: 
   heal: 10
   coins: 0
-  isWeapon: 0
   itemName: 
   prefab: {fileID: 0}
   icon: {fileID: 0}

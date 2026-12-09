@@ -12,7 +12,6 @@ public class PlayerBase : Entity
     [SerializeField] private InputActionReference jump;
     [SerializeField] private InputActionReference attack;
     [SerializeField] private InputActionReference heal;
-    private bool isHeld;
     protected override void Update()
     {
         if (statsRuntime == null) return;
@@ -30,6 +29,7 @@ public class PlayerBase : Entity
     }
     private void Jump(InputAction.CallbackContext context)
     {
+        Debug.Log("grounded: " + statsRuntime.isGrounded);
         if (statsRuntime.isGrounded == true)
         {
             rb.AddForce(Vector3.up * statsRuntime.jumpHeight, ForceMode.Impulse);
@@ -46,6 +46,7 @@ public class PlayerBase : Entity
     }
     private void AttackTrigger(InputAction.CallbackContext context)
     {
+        if (inventory == null) return;
         if (inventory.inventorySlots[inventory.getCurrentSlot].weapon == null) return;
 
         inventory.inventorySlots[inventory.getCurrentSlot].weapon.Attack();
@@ -62,13 +63,12 @@ public class PlayerBase : Entity
     {
         //temporary script that exits the game upon death
         //gamestate variable = false
+        Debug.Log("player died");
 #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
+        UnityEditor.EditorApplication.isPaused = true;
 #endif
-        Application.Quit();
+
     }
-
-
     private void OnEnable()
     {
         moveDir.action.Enable();
@@ -79,18 +79,16 @@ public class PlayerBase : Entity
         jump.action.performed += Jump;
         attack.action.performed += AttackTrigger;
         heal.action.performed += Heal;
-
-        attack.action.started += _ => isHeld = true;
-        attack.action.canceled += _ => isHeld = false;
     }
     private void OnDisable()
     {
+        jump.action.performed -= Jump;
+        attack.action.performed -= AttackTrigger;
+        heal.action.performed -= Heal;
+
         moveDir.action.Disable();
         jump.action.Disable();
+        attack.action.Disable();
         heal.action.Disable();
-
-        jump.action.canceled -= Jump;
-        attack.action.canceled -= AttackTrigger;
-        heal.action.canceled -= Heal;
     }
 }

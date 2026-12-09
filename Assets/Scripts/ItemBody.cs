@@ -1,15 +1,17 @@
+using System.Collections;
 using UnityEngine;
 
 public class ItemBody : MonoBehaviour
 {
     public StatsTemplate statsTemplate;
-    private Rigidbody rb;
+    [SerializeField] private Rigidbody rb;
     private bool attract;
     private GameObject player;
     [SerializeField] private float attractStrength = 20f;
     void Start()
     {
-        rb = GetComponent<Rigidbody>();
+        if (rb == null)
+            rb = GetComponent<Rigidbody>();
     }
     void Update()
     {
@@ -24,6 +26,13 @@ public class ItemBody : MonoBehaviour
             player = other.gameObject;
             attract = true;
         }
+    }
+    private void AddToInventory()
+    {
+        if (Vector3.Distance(transform.position, player.transform.position) < 1f)
+        {
+
+        } 
     }
     private void OnCollisionEnter(Collision collision)
     {
