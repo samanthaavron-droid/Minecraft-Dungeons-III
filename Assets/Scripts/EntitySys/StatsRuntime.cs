@@ -23,11 +23,14 @@ public class StatsRuntime
     public float attackRadius { get; set; }
     public float cooldown { get; set;  }
     public float cooldownTimer { get; set; }
+    public bool isWeapon { get; set; }
+    public string layerMask { get; set; }
 
     public float heal { get; set; }
     public int coins {  get; set; }
-    public bool isWeapon { get; set; }
     public string itemName {  get; set; }
+    public GameObject prefab { get; set; }
+    public GameObject icon { get; set; }
     public StatsRuntime(StatsTemplate s) //creates the active stats from template
     {
         hp = s.hp;
@@ -45,7 +48,10 @@ public class StatsRuntime
         goForAttackRadius = s.goForAttackRadius;
         heal = s.heal;
         coins = s.coins;
-        isWeapon = s.isWeapon;
         itemName = s.itemName;
+        prefab = s.prefab;
+        icon = s.icon;
+        isWeapon = s.isWeapon;
+        layerMask = s.layerMask;
     }
 }

@@ -2,74 +2,134 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+using UnityEngine.UI;
+using static UnityEngine.Rendering.DebugUI;
 public class Inventory : MonoBehaviour
 {
-    private List<StatsRuntime> weapons;
     private PlayerBase player;
-    [Tooltip("Healing button stats")][SerializeField] private StatsTemplate statsTemplate;
-    private StatsRuntime statsRuntime; //healing
-    [SerializeField] private InputActionReference heal; 
+    public List<InventorySlot> inventorySlots;
+    private int currentSlot;
+    public int getCurrentSlot { get { return currentSlot; } }
+    [SerializeField] private Transform canvasTransform;
+    [SerializeField] public Transform arm;
+
+
+    [SerializeField] private InputAction slotNumber = new InputAction("SelectNumber", InputActionType.Button);
+    [SerializeField] private InputActionReference drop;
     void Start()
     {
         player = GetComponent<PlayerBase>();
-        weapons = new List<StatsRuntime>();
-
-        if (statsTemplate != null)
-            statsRuntime = new(statsTemplate);
     }
-
-    void Update()
+    private void HighlightCurrentSlot() //making current slot visible
     {
-        if (statsRuntime.cooldownTimer > 0)
+        if (inventorySlots[currentSlot] != null)
         {
-            statsRuntime.cooldownTimer -= Time.deltaTime;
+            //Highlighting code
         }
     }
-    private void Heal(InputAction.CallbackContext context)
+    public void AddItem(StatsTemplate itemStats) //adding object to a free slot in inventory
     {
-        if (statsRuntime == null || statsRuntime.cooldownTimer > 0) return; 
-
-        player.TakeDamage(statsRuntime.heal);
-
-        statsRuntime.cooldownTimer = statsRuntime.cooldown;
-    }
-    public void AddItem(StatsRuntime itemStats)
-    {
-        if (itemStats.isWeapon == true)
+        if (inventorySlots[currentSlot].statsRuntime == null) //checks if a current slot is free
         {
-            weapons.Add(itemStats);
-            //updatating the weapons in hands
-        }
-        else
+            inventorySlots[currentSlot].statsRuntime = new(itemStats);
+            inventorySlots[currentSlot].statsTemplate = itemStats;
+            PrintItem(currentSlot);
+        } else //checks which slot is free (one must be or this method wouldn't be called
         {
-            player.TakeDamage(-itemStats.heal);
-            player.AddScore(itemStats.coins);
+            for (int i = 0; i < inventorySlots.Count; i++)
+            {
+                if (inventorySlots[i].statsRuntime == null)
+                {
+                    inventorySlots[i].statsRuntime = new(itemStats);
+                    inventorySlots[i].statsTemplate = itemStats;
+                    PrintItem(i);
+                }
+            }
         }
     }
-    public StatsRuntime GetWeapon(int index)
+    private void PrintItem(int slot) //prints an icon when an obejct is added to the inventory
     {
-        if (weapons[index] != null)
-            return weapons[index];
-        else
-            return null;
+        if (inventorySlots[slot].statsRuntime.prefab == null) //failsafe //inventorySlots[slot].statsRuntime.icon == null || 
+        {
+            Debug.Log("No prefab of inventory icon for an item"); 
+            return;
+        } 
+        
+        //spawning icon and item in hands
+        //inventorySlots[slot].icon = Instantiate(inventorySlots[slot].statsRuntime.icon, inventorySlots[slot].iconSlot.position, Quaternion.identity, canvasTransform);
+        inventorySlots[slot].itemInHands = Instantiate(inventorySlots[slot].statsRuntime.prefab, arm.position, Quaternion.identity, arm);
+        inventorySlots[slot].itemInHands.GetComponent<Rigidbody>().isKinematic = true;
+        inventorySlots[slot].itemInHands.GetComponent<Collider>().enabled = false;
+
+        if (inventorySlots[slot].statsRuntime.isWeapon == true)
+        {
+            inventorySlots[slot].weapon = inventorySlots[slot].itemInHands.GetComponent<Weapon>();
+        }
+
+    }
+    private void DropItem(InputAction.CallbackContext context)
+    {
+        if (inventorySlots[currentSlot].itemInHands == null) return;
+
+        inventorySlots[currentSlot].itemInHands.GetComponent<Rigidbody>().isKinematic = false;
+        inventorySlots[currentSlot].itemInHands.GetComponent<Collider>().enabled = true;
+        inventorySlots[currentSlot].itemInHands.transform.SetParent(null);
+        inventorySlots[currentSlot].itemInHands.AddComponent<ItemBody>();
+        inventorySlots[currentSlot].itemInHands.GetComponent<ItemBody>().statsTemplate = inventorySlots[currentSlot].statsTemplate;
+
+        inventorySlots[currentSlot].itemInHands = null;
+        inventorySlots[currentSlot].statsRuntime = null;
+        inventorySlots[currentSlot].statsTemplate = null;
+
+        //if (inventorySlots[slot].icon != null) //removes the icon
+        //{
+        //    Destroy(inventorySlots[slot].icon); //should be returned when we have interface/icons
+        //}
     }
 
-
-
+    public bool FreeSlots() //Returns true if there are free slots
+    {
+        for (int i = 0; i < inventorySlots.Count; i++)
+        {
+            if (inventorySlots[i].statsRuntime == null)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    void OnSelect(InputAction.CallbackContext ctx) //controls for choosing inventory slot
+    {
+        int index = ctx.action.GetBindingIndexForControl(ctx.control);
+        currentSlot = index;
+    }
 
 
 
     private void OnEnable()
     {
-        heal.action.Enable();
+        slotNumber.Enable();
+        drop.action.Enable();
 
-        heal.action.performed += Heal;
+        slotNumber.performed += OnSelect;
+        drop.action.performed += DropItem;
     }
     private void OnDisable()
     {
-        heal.action.Disable();
+        slotNumber.Disable();
+        drop.action.Disable();
 
-        heal.action.performed -= Heal;
+        slotNumber.canceled -= OnSelect;
+        drop.action.canceled -= DropItem;
     }
+}
+[System.Serializable]
+public class InventorySlot
+{
+    public StatsTemplate statsTemplate;
+    public StatsRuntime statsRuntime;
+    public Transform iconSlot;
+    public GameObject icon;
+    public GameObject itemInHands;
+    public Weapon weapon;
 }

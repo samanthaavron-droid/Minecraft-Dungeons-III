@@ -7,9 +7,9 @@ public class Entity : MonoBehaviour
 {
     [SerializeField] private StatsTemplate statsTemplate;
     protected StatsRuntime statsRuntime;
-    public StatsRuntime GetStats { get { return statsRuntime; } }
+    public StatsRuntime GetStats { get { return statsRuntime; }set { statsRuntime = value; } }
     protected Rigidbody rb;
-    protected Inventory inventory;
+    [HideInInspector]public Inventory inventory;
     [SerializeField] protected Image healthBar;
     void Start()
     {
@@ -78,9 +78,13 @@ public class Entity : MonoBehaviour
     protected virtual void Roll() { }
     protected virtual void Attack()
     {
-        Debug.Log("I attacked");
+        //Debug.Log("I attacked");
+
     }
-    protected virtual void Die() { }
+    protected virtual void Die()
+    {
+        Destroy(gameObject);
+    }
     private void OnCollisionEnter(Collision collision) //determines the distance from center of the object to the floor for jumps
     {
         if (statsRuntime == null) return;
