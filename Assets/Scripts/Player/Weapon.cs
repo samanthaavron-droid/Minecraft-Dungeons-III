@@ -1,11 +1,12 @@
 using TMPro;
+using Unity.Collections.Tests.CoreCLR.TestJobs;
 using UnityEngine;
 
 public class Weapon : MonoBehaviour
 {
     protected StatsRuntime statsRuntime;
     [SerializeField] protected StatsTemplate statsTemplate;
-    public TextMeshProUGUI damageTxt;
+    public GameObject damageTxt;
     protected Entity entity;
 
 
@@ -47,6 +48,21 @@ public class Weapon : MonoBehaviour
             return hits;
         }
         return null;
+    }
+
+    protected void Popup(Transform enemy, float damage)
+    {
+        Vector3 offset = new Vector3(enemy.position.x - 1f, enemy.position.y, enemy.position.z);
+        GameObject text = Instantiate(damageTxt, offset, Quaternion.identity);
+        
+        TextMeshPro txt = text.GetComponent<TextMeshPro>();
+        txt.text = damage.ToString();
+        text.transform.rotation = Quaternion.Euler(60f, 0f, 0f);
+
+        text.GetComponent <Disappeartxt>();
+       // var ft = Instantiate(txt, offset, Quaternion.identity).GetComponent<Disappeartxt>();
+       //ft.Init("-12");
+        
     }
 
     protected Collider BowAttack(LayerMask layerMask)

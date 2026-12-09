@@ -88,7 +88,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sword
   statsTemplate: {fileID: 11400000, guid: d5494eb4132b0b8489197eada9261adc, type: 2}
-  damageTxt: {fileID: 0}
+  damageTxt: {fileID: 2681721544589908952, guid: 180a1c61020349d4d80dfac278d8cbb9, type: 3}
 --- !u!54 &-355730877129892202
 Rigidbody:
   m_ObjectHideFlags: 0
