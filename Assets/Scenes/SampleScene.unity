@@ -1396,12 +1396,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 805281957}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.44, y: 0.044, z: -0.331}
+  m_LocalScale: {x: 1, y: 1, z: 0.54466236}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 803280983}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &805281959
 MonoBehaviour:
@@ -1415,9 +1415,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d15deedc59fca1479e2ad3c730fafb0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fist
-  statsTemplate: {fileID: 0}
+  statsTemplate: {fileID: 11400000, guid: a59fd77e6de18f34abf099db254aa1a7, type: 2}
   damageTxt: {fileID: 2681721544589908952, guid: 180a1c61020349d4d80dfac278d8cbb9, type: 3}
   visual: {fileID: 805281958}
+  attackRange: 2
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -2138,23 +2139,23 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 803280983}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2616685311377399662, guid: 1fbadac89827ba44bb4e54f39d9d074b, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.21786495
+      value: 0.40000004
       objectReference: {fileID: 0}
     - target: {fileID: 2616685311377399662, guid: 1fbadac89827ba44bb4e54f39d9d074b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.96
+      value: -11.888
       objectReference: {fileID: 0}
     - target: {fileID: 2616685311377399662, guid: 1fbadac89827ba44bb4e54f39d9d074b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -1.015
       objectReference: {fileID: 0}
     - target: {fileID: 2616685311377399662, guid: 1fbadac89827ba44bb4e54f39d9d074b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.954
       objectReference: {fileID: 0}
     - target: {fileID: 2616685311377399662, guid: 1fbadac89827ba44bb4e54f39d9d074b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2207,22 +2208,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1fbadac89827ba44bb4e54f39d9d074b, type: 3}
---- !u!114 &1489508268 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2863992573443577574, guid: 1fbadac89827ba44bb4e54f39d9d074b, type: 3}
-  m_PrefabInstance: {fileID: 1489508267}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fcd646923378fd54abb7d117b64516a5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Bow
---- !u!4 &1489508269 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2616685311377399662, guid: 1fbadac89827ba44bb4e54f39d9d074b, type: 3}
-  m_PrefabInstance: {fileID: 1489508267}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1864887762
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2611,7 +2596,7 @@ PrefabInstance:
     - target: {fileID: 51713750609780546, guid: 6e6b5702a383db64488e0c89780036e7, type: 3}
       propertyPath: weapon
       value: 
-      objectReference: {fileID: 1489508268}
+      objectReference: {fileID: 805281959}
     - target: {fileID: 1249170965156291339, guid: 6e6b5702a383db64488e0c89780036e7, type: 3}
       propertyPath: m_Name
       value: Enemy
@@ -2661,7 +2646,7 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2584458694410428218, guid: 6e6b5702a383db64488e0c89780036e7, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1489508269}
+      addedObject: {fileID: 805281958}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6e6b5702a383db64488e0c89780036e7, type: 3}
 --- !u!1660057539 &9223372036854775807
@@ -2675,6 +2660,7 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 232531465}
   - {fileID: 6504332121051974415}
+  - {fileID: 1489508267}
   - {fileID: 1923622440}
   - {fileID: 1193387238}
   - {fileID: 2038297445}
@@ -2684,4 +2670,3 @@ SceneRoots:
   - {fileID: 357777438}
   - {fileID: 1864887762}
   - {fileID: 653846925}
-  - {fileID: 805281958}
