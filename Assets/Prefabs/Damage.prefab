@@ -194,3 +194,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09980427ac6e7f349a2e93efe7f8b00b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Disappeartxt
+  text: {fileID: 5809473102099730747}

@@ -19,7 +19,7 @@ MonoBehaviour:
   goForAttackRadius: 0
   acceleration: 0
   deceleration: 0
-  damage: 24
+  damage: 1
   attackRadius: 2
   canMove: 0
   cooldown: 1

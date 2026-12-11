@@ -6,22 +6,19 @@ using UnityEngine;
 public class Disappeartxt : MonoBehaviour
 {
     public TMP_Text text;
-    private float lifetime = 1f;
+    private float lifetime = 5f;
     private float riseSpeed = 1.5f;
     private float timer;
 
     
-    
     void Start()
     {
-        StartCoroutine(Timer());
+        Color c = text.color;
+        c.a = 1f;
+
+        text.color = c;
     }
 
-    private IEnumerator Timer()
-    {
-        yield return new WaitForSeconds(3f);
-        Destroy(gameObject);
-    }
 
      void Update()
     {
