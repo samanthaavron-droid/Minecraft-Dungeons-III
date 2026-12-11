@@ -14,9 +14,13 @@ public class Bow : Weapon
     public override void Attack() //for enemies
     {
         if (statsRuntime.cooldown > 0) return;
+        if (player != null) return;
+
         isHeld = true;
+
         BowString();
         StartCoroutine(Timer());
+
         statsRuntime.cooldown = statsRuntime.cooldownTimer;
     }
     private IEnumerator Timer()
@@ -97,5 +101,7 @@ public class Bow : Weapon
         arrow.statsRuntime = new(statsTemplate);
         rb.AddForce(entity.transform.forward * strength, ForceMode.Impulse);
         strength = 0f;
+
+        Debug.Log("arrow fired at: " + statsRuntime.layerMask);
     }
 }

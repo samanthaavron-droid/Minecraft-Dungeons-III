@@ -9,12 +9,10 @@ public class Entity : MonoBehaviour
     protected StatsRuntime statsRuntime;
     public StatsRuntime GetStats { get { return statsRuntime; }set { statsRuntime = value; } }
     protected Rigidbody rb;
-    [HideInInspector]public Inventory inventory;
     [SerializeField] protected Image healthBar;
-    void Start()
+    protected virtual void Start()
     {
         rb = GetComponent<Rigidbody>();
-        inventory = GetComponent<Inventory>();
 
         if (statsTemplate != null)
             statsRuntime = new(statsTemplate);
@@ -23,6 +21,11 @@ public class Entity : MonoBehaviour
     protected virtual void Update()
     {
         if (statsRuntime == null) return;
+
+        if (statsRuntime.cooldown > 0)
+        {
+            statsRuntime.cooldown -= Time.deltaTime;
+        }
     }
     protected virtual void FixedUpdate()
     {

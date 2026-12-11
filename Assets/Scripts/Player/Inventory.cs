@@ -6,34 +6,37 @@ using UnityEngine.UI;
 using static UnityEngine.Rendering.DebugUI;
 public class Inventory : MonoBehaviour
 {
-    private PlayerBase player;
-    public List<InventorySlot> inventorySlots;
-    private int currentSlot;
-    public int getCurrentSlot { get { return currentSlot; } }
+    [field: SerializeField] public List<InventorySlot> inventorySlots { get; private set; }
+    public int currentSlotN { get; private set; }
     [SerializeField] private Transform canvasTransform;
     [SerializeField] public Transform arm;
-
+    [SerializeField] private GameObject defaultIcon;
 
     [SerializeField] private InputAction slotNumber = new InputAction("SelectNumber", InputActionType.Button);
     [SerializeField] private InputActionReference drop;
     void Start()
     {
-        player = GetComponent<PlayerBase>();
+        //YOU CANNOT SELECT WEAPONS, sword is one button and bow is another button
     }
-    private void HighlightCurrentSlot() //making current slot visible
+    private void UpdateSlot(int lastSlot) //selecting the slot in game
     {
-        if (inventorySlots[currentSlot] != null)
+        if (inventorySlots[lastSlot].itemInHands != null)
         {
-            //Highlighting code
+            inventorySlots[lastSlot].itemInHands.SetActive(false);
+        }
+        if (inventorySlots[currentSlotN].itemInHands != null)
+        {
+            PrintItem(currentSlotN);
+            //highlighting of the slot
         }
     }
     public void AddItem(StatsTemplate itemStats) //adding object to a free slot in inventory
     {
-        if (inventorySlots[currentSlot].statsRuntime == null) //checks if a current slot is free
+        if (inventorySlots[currentSlotN].statsRuntime == null) //checks if a current slot is free
         {
-            inventorySlots[currentSlot].statsRuntime = new(itemStats);
-            inventorySlots[currentSlot].statsTemplate = itemStats;
-            PrintItem(currentSlot);
+            inventorySlots[currentSlotN].statsRuntime = new(itemStats);
+            inventorySlots[currentSlotN].statsTemplate = itemStats;
+            PrintItem(currentSlotN);
         } else //checks which slot is free (one must be or this method wouldn't be called
         {
             for (int i = 0; i < inventorySlots.Count; i++)
@@ -56,45 +59,67 @@ public class Inventory : MonoBehaviour
         } 
         
         //spawning icon and item in hands
-        //inventorySlots[slot].icon = Instantiate(inventorySlots[slot].statsRuntime.icon, inventorySlots[slot].iconSlot.position, Quaternion.identity, canvasTransform);
-        inventorySlots[slot].itemInHands = Instantiate(inventorySlots[slot].statsRuntime.prefab, arm.position, arm.rotation * inventorySlots[slot].statsRuntime.prefab.transform.rotation, arm);
+        //if (inventorySlots[slot].icon == null) 
+        //    inventorySlots[slot].icon = Instantiate(inventorySlots[slot].statsRuntime.icon, inventorySlots[slot].iconSlot.position, Quaternion.identity, canvasTransform);
 
-        inventorySlots[slot].rb = inventorySlots[slot].itemInHands.GetComponent<Rigidbody>();
-        inventorySlots[slot].rb.isKinematic = true;
+        if (inventorySlots[slot].itemInHands == null)
+        {
+            inventorySlots[slot].itemInHands = Instantiate(inventorySlots[slot].statsRuntime.prefab, arm.position, arm.rotation * inventorySlots[slot].statsRuntime.prefab.transform.rotation, arm);
+        } else
+        {
+            if (inventorySlots[slot].itemInHands.activeSelf == false)
+                inventorySlots[slot].itemInHands.SetActive(true);
+        }
 
-        inventorySlots[slot].collider = inventorySlots[slot].itemInHands.GetComponent<Collider>();
-        inventorySlots[slot].collider.enabled = false;
+        if (inventorySlots[slot].rb == null)
+        {
+            inventorySlots[slot].rb = inventorySlots[slot].itemInHands.GetComponent<Rigidbody>();
+            inventorySlots[slot].rb.isKinematic = true;
+        }
 
-        inventorySlots[slot].weapon = inventorySlots[slot].itemInHands.GetComponent<Weapon>();
+        if (inventorySlots[slot].collider == null)
+        {
+            inventorySlots[slot].collider = inventorySlots[slot].itemInHands.GetComponent<Collider>();
+            inventorySlots[slot].collider.enabled = false;
+        }
+
+        if (inventorySlots[slot].weapon == null)
+            inventorySlots[slot].weapon = inventorySlots[slot].itemInHands.GetComponent<Weapon>();
 
     }
     private void DropItem(InputAction.CallbackContext context)
     {
-        if (inventorySlots[currentSlot].itemInHands == null) return;
+        if (inventorySlots[currentSlotN].itemInHands == null) return;
 
-        inventorySlots[currentSlot].rb.isKinematic = false;
-        inventorySlots[currentSlot].itemInHands.AddComponent<ItemBody>();
-        inventorySlots[currentSlot].itemInHands.GetComponent<ItemBody>().statsTemplate = inventorySlots[currentSlot].statsTemplate;
+        inventorySlots[currentSlotN].rb.isKinematic = false;
+        ItemBody curItem = inventorySlots[currentSlotN].itemInHands.AddComponent<ItemBody>();
+        curItem.statsTemplate = inventorySlots[currentSlotN].statsTemplate; //assigning stats to the new objcet
 
-        inventorySlots[currentSlot].itemInHands.transform.localPosition = new Vector3(0f, 0f, 1f);
+        inventorySlots[currentSlotN].itemInHands.transform.localPosition = new Vector3(0f, 0f, 1f); //removes the object from inside the player
 
-        inventorySlots[currentSlot].rb.AddForce(transform.forward * 5f, ForceMode.Impulse);
-        inventorySlots[currentSlot].collider.enabled = true;
+        inventorySlots[currentSlotN].rb.AddForce(transform.forward * 5f, ForceMode.Impulse); //throws the object away
+        inventorySlots[currentSlotN].collider.enabled = true;
 
-        inventorySlots[currentSlot].itemInHands.transform.SetParent(null);
+        curItem.player = this.gameObject; //tells the object who the player is
 
-        inventorySlots[currentSlot].itemInHands = null;
-        inventorySlots[currentSlot].statsRuntime = null;
-        inventorySlots[currentSlot].statsTemplate = null;
-        inventorySlots[currentSlot].rb = null;
-        inventorySlots[currentSlot].collider = null;
+        inventorySlots[currentSlotN].itemInHands.transform.SetParent(null);
 
-        //if (inventorySlots[slot].icon != null) //removes the icon
-        //{
-        //    Destroy(inventorySlots[slot].icon); //should be returned when we have interface/icons
-        //}
+        if (inventorySlots[currentSlotN].icon != null) //removes the icon
+            Destroy(inventorySlots[currentSlotN].icon);
+
+        DeleteItem(currentSlotN);
     }
+    public void DeleteItem(int slot)
+    {
+        if (inventorySlots[slot] != null)
+        {
+            if (inventorySlots[currentSlotN].icon != null) //removes the icon
+                Destroy(inventorySlots[currentSlotN].icon);
 
+            inventorySlots[slot].Clear();
+            //there should be a default icon under the normal icon
+        }
+    }
     public bool FreeSlots() //Returns true if there are free slots
     {
         for (int i = 0; i < inventorySlots.Count; i++)
@@ -108,8 +133,13 @@ public class Inventory : MonoBehaviour
     }
     void OnSelect(InputAction.CallbackContext ctx) //controls for choosing inventory slot
     {
+        int lastSlot = currentSlotN;
+
         int index = ctx.action.GetBindingIndexForControl(ctx.control);
-        currentSlot = index;
+        currentSlotN = index;
+
+        Debug.Log("current slot:" +currentSlotN);
+        UpdateSlot(lastSlot);
     }
 
 
@@ -142,4 +172,9 @@ public class InventorySlot
     public Weapon weapon;
     public Rigidbody rb;
     public Collider collider;
+    public void Clear()
+    {
+        (statsTemplate, statsRuntime, icon, itemInHands, weapon, rb, collider) =
+            (null, null, null, null, null, null, null);
+    }
 }
