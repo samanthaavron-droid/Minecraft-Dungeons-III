@@ -21,11 +21,6 @@ public class Entity : MonoBehaviour
     protected virtual void Update()
     {
         if (statsRuntime == null) return;
-
-        if (statsRuntime.cooldown > 0)
-        {
-            statsRuntime.cooldown -= Time.deltaTime;
-        }
     }
     protected virtual void FixedUpdate()
     {
@@ -57,6 +52,7 @@ public class Entity : MonoBehaviour
         {
             healthBar.fillAmount = statsRuntime.hp / statsRuntime.maxhp;
         }
+        //icon handlings in a separate script
     }
     protected virtual void Move(Vector2 input)
     {

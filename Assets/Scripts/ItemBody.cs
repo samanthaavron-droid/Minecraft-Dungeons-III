@@ -4,19 +4,38 @@ using UnityEngine;
 public class ItemBody : MonoBehaviour
 {
     public StatsTemplate statsTemplate;
-    [SerializeField] private Rigidbody rb;
+    private Rigidbody rb;
     private bool attract;
-    private GameObject player;
+    [HideInInspector] public GameObject player;
+    [SerializeField] private Transform visual;
     [SerializeField] private float attractStrength = 20f;
+    [SerializeField] private float pickUpDistance = 1.5f;
+    [SerializeField] private float rotateSpeed = 45f;
+    private float angle;
     void Start()
     {
         if (rb == null)
             rb = GetComponent<Rigidbody>();
+
+        if (visual == null)
+        {
+            Weapon weapon = GetComponent<Weapon>();
+            if (weapon != null)
+            {
+                visual = weapon.visual;
+            }
+        }
     }
     void Update()
     {
         if (attract)
             AttractToPlayer();
+
+        if (player != null)
+            AddToInventory();
+
+        if (visual != null)
+            visual.Rotate(0f, rotateSpeed * Time.deltaTime, 0f, Space.World);
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -29,26 +48,20 @@ public class ItemBody : MonoBehaviour
     }
     private void AddToInventory()
     {
-        if (Vector3.Distance(transform.position, player.transform.position) < 1f)
+        if (Vector3.Distance(transform.position, player.transform.position) < pickUpDistance)
         {
-
-        } 
-    }
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            Inventory inv = collision.gameObject.GetComponent<Inventory>();
+            Inventory inv = player.GetComponent<Inventory>();
             if (inv.FreeSlots() == true)
             {
                 inv.AddItem(statsTemplate);
 
                 Destroy(gameObject);
-            } else
+            }
+            else
             {
                 attract = false;
                 rb.useGravity = true;
-            }            
+            }
         }
     }
     private void AttractToPlayer()

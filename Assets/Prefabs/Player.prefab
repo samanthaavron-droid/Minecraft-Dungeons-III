@@ -538,9 +538,14 @@ MonoBehaviour:
   statsTemplate: {fileID: 11400000, guid: 1d03b8eb1e07518499b9509d59f88d88, type: 2}
   healthBar: {fileID: 0}
   scoreText: {fileID: 0}
+  sword: {fileID: 0}
+  bow: {fileID: 0}
   moveDir: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   jump: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  attack: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  swordAttack: {fileID: 0}
+  bowAttack: {fileID: 0}
+  interact: {fileID: 0}
+  use: {fileID: 0}
   heal: {fileID: -2185481485913320682, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &8692465804917161365
 MonoBehaviour:
@@ -559,21 +564,18 @@ MonoBehaviour:
     iconSlot: {fileID: 0}
     icon: {fileID: 0}
     itemInHands: {fileID: 0}
-    weapon: {fileID: 0}
     rb: {fileID: 0}
     collider: {fileID: 0}
   - statsTemplate: {fileID: 0}
     iconSlot: {fileID: 0}
     icon: {fileID: 0}
     itemInHands: {fileID: 0}
-    weapon: {fileID: 0}
     rb: {fileID: 0}
     collider: {fileID: 0}
   - statsTemplate: {fileID: 0}
     iconSlot: {fileID: 0}
     icon: {fileID: 0}
     itemInHands: {fileID: 0}
-    weapon: {fileID: 0}
     rb: {fileID: 0}
     collider: {fileID: 0}
   canvasTransform: {fileID: 0}
@@ -660,7 +662,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.5, y: 2.05, z: 0.92}
+  m_Size: {x: 0.9, y: 2.05, z: 0.6}
   m_Center: {x: 0, y: -0.13, z: 0}
 --- !u!1 &8112823698751788253
 GameObject:

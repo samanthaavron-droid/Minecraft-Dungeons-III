@@ -18,6 +18,7 @@ public class StatsTemplate : ScriptableObject
     public bool canMove;
     public float cooldown;
     public string layerMask;
+    public Weapon weapon;
     [Header("Item")]
     public float heal;
     public int coins;

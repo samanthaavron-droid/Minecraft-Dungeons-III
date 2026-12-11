@@ -14,24 +14,37 @@ public class Inventory : MonoBehaviour
 
     [SerializeField] private InputAction slotNumber = new InputAction("SelectNumber", InputActionType.Button);
     [SerializeField] private InputActionReference drop;
+    private PlayerBase player;
     void Start()
     {
-        //YOU CANNOT SELECT WEAPONS, sword is one button and bow is another button
+        player = GetComponent<PlayerBase>();
     }
     private void UpdateSlot(int lastSlot) //selecting the slot in game
     {
-        if (inventorySlots[lastSlot].itemInHands != null)
-        {
-            inventorySlots[lastSlot].itemInHands.SetActive(false);
-        }
+        RemoveItemFromHands();
+
+        if (currentSlotN == lastSlot) return;
+
         if (inventorySlots[currentSlotN].itemInHands != null)
         {
             PrintItem(currentSlotN);
             //highlighting of the slot
         }
     }
+    public void RemoveItemFromHands()
+    {
+        foreach (InventorySlot slot in inventorySlots)
+        {
+            slot.itemInHands.SetActive(false);
+        }
+    }
     public void AddItem(StatsTemplate itemStats) //adding object to a free slot in inventory
     {
+        if (itemStats.weapon != null)
+        {
+            //adding a new weapon to the player, currently there's no difference between bow and sword but there is
+        }
+
         if (inventorySlots[currentSlotN].statsRuntime == null) //checks if a current slot is free
         {
             inventorySlots[currentSlotN].statsRuntime = new(itemStats);
@@ -52,15 +65,13 @@ public class Inventory : MonoBehaviour
     }
     private void PrintItem(int slot) //prints an icon when an obejct is added to the inventory
     {
-        if (inventorySlots[slot].statsRuntime.prefab == null) //failsafe //inventorySlots[slot].statsRuntime.icon == null || 
+        if (inventorySlots[slot].statsRuntime.prefab == null) //failsafe
         {
             Debug.Log("No prefab of inventory icon for an item"); 
             return;
         } 
         
-        //spawning icon and item in hands
-        //if (inventorySlots[slot].icon == null) 
-        //    inventorySlots[slot].icon = Instantiate(inventorySlots[slot].statsRuntime.icon, inventorySlots[slot].iconSlot.position, Quaternion.identity, canvasTransform);
+        //icon handlings in a separate script
 
         if (inventorySlots[slot].itemInHands == null)
         {
@@ -82,9 +93,6 @@ public class Inventory : MonoBehaviour
             inventorySlots[slot].collider = inventorySlots[slot].itemInHands.GetComponent<Collider>();
             inventorySlots[slot].collider.enabled = false;
         }
-
-        if (inventorySlots[slot].weapon == null)
-            inventorySlots[slot].weapon = inventorySlots[slot].itemInHands.GetComponent<Weapon>();
 
     }
     private void DropItem(InputAction.CallbackContext context)
@@ -113,10 +121,8 @@ public class Inventory : MonoBehaviour
     {
         if (inventorySlots[slot] != null)
         {
-            if (inventorySlots[currentSlotN].icon != null) //removes the icon
-                Destroy(inventorySlots[currentSlotN].icon);
-
             inventorySlots[slot].Clear();
+            //remove icon with the interface script
             //there should be a default icon under the normal icon
         }
     }
@@ -169,12 +175,11 @@ public class InventorySlot
     public Transform iconSlot;
     public GameObject icon;
     public GameObject itemInHands;
-    public Weapon weapon;
     public Rigidbody rb;
     public Collider collider;
     public void Clear()
     {
-        (statsTemplate, statsRuntime, icon, itemInHands, weapon, rb, collider) =
-            (null, null, null, null, null, null, null);
+        (statsTemplate, statsRuntime, icon, itemInHands, rb, collider) =
+            (null, null, null, null, null, null);
     }
 }

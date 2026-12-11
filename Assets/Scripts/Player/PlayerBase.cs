@@ -11,8 +11,8 @@ public class PlayerBase : Entity
     private InventorySlot currentSlot => inventory.inventorySlots[inventory.currentSlotN]; //access to current slot
     public bool IsAttackHeld() => bowAttack.action.IsPressed();
 
-    [SerializeField] private Weapon sword;
-    [SerializeField] private Weapon bow;
+    public Weapon sword;
+    public Weapon bow;
 
 
     [SerializeField] private InputActionReference moveDir;
@@ -20,6 +20,7 @@ public class PlayerBase : Entity
     [SerializeField] private InputActionReference swordAttack;
     [SerializeField] private InputActionReference bowAttack;
     [SerializeField] private InputActionReference interact;
+    [SerializeField] private InputActionReference use;
     [SerializeField] private InputActionReference heal;
     protected void Awake()
     {
@@ -31,13 +32,13 @@ public class PlayerBase : Entity
     }
     protected override void Update()
     {
-        if (statsRuntime == null) return;
         base.Update();
+
+        if (bow != null)
+            BowAttack(IsAttackHeld());
     }
     protected override void FixedUpdate()
     {
-        if (statsRuntime == null) return;
-
         base.FixedUpdate();
 
         Vector2 input = moveDir.action.ReadValue<Vector2>();
@@ -53,24 +54,30 @@ public class PlayerBase : Entity
     }
     private void SwordAttack(InputAction.CallbackContext context)
     {
+        if (sword == null) return;
 
+        //sword appearing in hands and then attacking, if there's an item then it dissapears
+        //sword has a few different attacks
+        
+        sword.Attack();
+
+        //sword dissapearing once the attack ends
     }
-    private void AttackTrigger(InputAction.CallbackContext context)
+    private void BowAttack(bool hold)
+    {
+        //bow appearing in hands and dissapearing after the attack
+    }
+    private void Interact(InputAction.CallbackContext context)
+    {
+        //for objects in the world
+    }
+    private void Use(InputAction.CallbackContext context)
     {
         if (inventory == null) return;
 
         if (currentSlot.itemInHands != null)
         {
-            if (currentSlot.weapon == null) //if the item is not a weapon, use it when triggered
-            {
-                TakeDamage(-currentSlot.statsRuntime.heal);
-                AddScore(currentSlot.statsRuntime.coins);
-                inventory.DeleteItem(inventory.currentSlotN);
-            }
-            else //if it is a weapon, attack
-            {
-                currentSlot.weapon.Attack();
-            }
+            //use the item
         }
     }
     private void Heal(InputAction.CallbackContext context)
@@ -103,21 +110,30 @@ public class PlayerBase : Entity
         swordAttack.action.Enable();
         bowAttack.action.Enable();
         heal.action.Enable();
+        interact.action.Enable();
+        use.action.Enable();
 
         jump.action.performed += Jump;
         swordAttack.action.performed += SwordAttack;
         heal.action.performed += Heal;
+        interact.action.performed += Interact;
+        use.action.performed += Use;
     }
     private void OnDisable()
     {
-        jump.action.performed -= Jump;
-        swordAttack.action.performed -= SwordAttack;
-        heal.action.performed -= Heal;
+        jump.action.canceled -= Jump;
+        swordAttack.action.canceled -= SwordAttack;
+        heal.action.canceled -= Heal;
+        interact.action.canceled -= Interact;
+        use.action.canceled -= Use;
+        
 
         moveDir.action.Disable();
         jump.action.Disable();
         swordAttack.action.Disable();
         bowAttack.action.Disable();
         heal.action.Disable();
+        interact.action.Disable();
+        use.action.Disable();
     }
 }
