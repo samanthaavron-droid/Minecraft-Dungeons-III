@@ -19,10 +19,10 @@ MonoBehaviour:
   goForAttackRadius: 0
   acceleration: 0
   deceleration: 0
-  damage: 2
+  damage: 1
   attackRadius: 2
   canMove: 0
-  cooldown: 1
+  cooldown: 100
   layerMask: Player
   heal: 0
   coins: 0

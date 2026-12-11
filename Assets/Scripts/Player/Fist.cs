@@ -4,17 +4,15 @@ public class Fist : Weapon
 {
     public override void Attack()
     {
+        if (statsRuntime.cooldown > 0) return;
+
         Collider hit = AttackCheck();
 
         if (hit != null)
         {
             Entity target = hit.GetComponent<Entity>();
-
-            if (target != null)
-            {
-                Popup(hit.transform, statsRuntime.damage);
-                target.TakeDamage(statsRuntime.damage);
-            }
+            Popup(hit.transform, statsRuntime.damage);
+            target.TakeDamage(statsRuntime.damage);
         }
 
         statsRuntime.cooldown = statsRuntime.cooldownTimer;
@@ -22,13 +20,17 @@ public class Fist : Weapon
 
     public override Collider AttackCheck()
     {
-        Vector3 origin = transform.position;
-        Vector3 direction = entity.transform.forward;
+        Collider[] hits = OverlapCircleAllCheck(LayerMask.GetMask(statsRuntime.layerMask));
 
-        if (Physics.Raycast(origin, direction, out RaycastHit hit, statsRuntime.attackRadius, LayerMask.GetMask(statsRuntime.layerMask)))
+        if (hits == null || hits.Length == 0) return null;
+
+        foreach (var hit in hits)
         {
-            return hit.collider;
-        }
-        return null;
+         if (Physics.Raycast(entity.transform.position, hit.transform.position - entity.transform.position, statsRuntime.attackRadius, LayerMask.GetMask(statsRuntime.layerMask)))
+           {
+            return hit;
+           }
+         }
+         return null;
     }
 }
