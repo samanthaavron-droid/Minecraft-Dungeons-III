@@ -23,6 +23,7 @@ public class StatsRuntime
     public float cooldown { get; set;  }
     public float cooldownTimer { get; set; }
     public string layerMask { get; set; }
+    public Weapon weapon { get; set; }
 
     public float heal { get; set; }
     public int coins {  get; set; }
@@ -49,5 +50,6 @@ public class StatsRuntime
         prefab = s.prefab;
         icon = s.icon;
         layerMask = s.layerMask;
+        weapon = s.weapon;
     }
 }

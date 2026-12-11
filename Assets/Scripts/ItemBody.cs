@@ -4,13 +4,14 @@ using UnityEngine;
 public class ItemBody : MonoBehaviour
 {
     public StatsTemplate statsTemplate;
-    [SerializeField] private Rigidbody rb;
+    private Rigidbody rb;
     private bool attract;
     [HideInInspector] public GameObject player;
     [SerializeField] private Transform visual;
     [SerializeField] private float attractStrength = 20f;
     [SerializeField] private float pickUpDistance = 1.5f;
     [SerializeField] private float rotateSpeed = 45f;
+    private float angle;
     void Start()
     {
         if (rb == null)
@@ -61,7 +62,7 @@ public class ItemBody : MonoBehaviour
                 attract = false;
                 rb.useGravity = true;
             }
-        } 
+        }
     }
     private void AttractToPlayer()
     {

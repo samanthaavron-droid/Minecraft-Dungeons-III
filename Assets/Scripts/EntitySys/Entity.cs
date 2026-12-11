@@ -9,12 +9,10 @@ public class Entity : MonoBehaviour
     protected StatsRuntime statsRuntime;
     public StatsRuntime GetStats { get { return statsRuntime; }set { statsRuntime = value; } }
     protected Rigidbody rb;
-    [HideInInspector]public Inventory inventory;
     [SerializeField] protected Image healthBar;
-    void Start()
+    protected virtual void Start()
     {
         rb = GetComponent<Rigidbody>();
-        inventory = GetComponent<Inventory>();
 
         if (statsTemplate != null)
             statsRuntime = new(statsTemplate);
@@ -54,6 +52,7 @@ public class Entity : MonoBehaviour
         {
             healthBar.fillAmount = statsRuntime.hp / statsRuntime.maxhp;
         }
+        //icon handlings in a separate script
     }
     protected virtual void Move(Vector2 input)
     {
