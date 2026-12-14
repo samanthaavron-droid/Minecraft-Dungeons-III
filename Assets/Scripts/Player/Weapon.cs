@@ -4,13 +4,8 @@ using UnityEngine;
 public class Weapon : MonoBehaviour
 {
     protected StatsRuntime statsRuntime;
-<<<<<<< Updated upstream
-    [SerializeField] protected StatsTemplate statsTemplate;
-    //[SerializeField] TextMeshProUGUI damageTxt;
-=======
     public StatsTemplate statsTemplate;
     public GameObject damageTxt;
->>>>>>> Stashed changes
     protected Entity entity;
     public Transform visual;
 
@@ -58,8 +53,6 @@ public class Weapon : MonoBehaviour
         }
         return null;
     }
-<<<<<<< Updated upstream
-=======
     protected void Popup(Transform enemy, float damage)
     {
         Vector3 offset = new Vector3(enemy.position.x - 1f, enemy.position.y, enemy.position.z);
@@ -73,7 +66,6 @@ public class Weapon : MonoBehaviour
        
         
     }
->>>>>>> Stashed changes
 
     protected Collider BowAttack(LayerMask layerMask)
     {

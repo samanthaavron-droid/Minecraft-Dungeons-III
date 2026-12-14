@@ -27,9 +27,5 @@ MonoBehaviour:
   layerMask: Enemy
   heal: 0
   itemName: 
-<<<<<<< Updated upstream
-  prefab: {fileID: 7977836551638881031, guid: 68c2db2a85b31d3409d5c26930f0c7c1, type: 3}
-=======
   prefab: {fileID: 5120519995702606399, guid: 9bdf4b3da5bddf946848273bf98e3d7f, type: 3}
->>>>>>> Stashed changes
   icon: {fileID: 0}
