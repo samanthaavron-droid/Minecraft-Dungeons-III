@@ -537,7 +537,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBase
   statsTemplate: {fileID: 11400000, guid: 1d03b8eb1e07518499b9509d59f88d88, type: 2}
   healthBar: {fileID: 0}
-  scoreText: {fileID: 0}
   sword: {fileID: 0}
   bow: {fileID: 0}
   moveDir: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}

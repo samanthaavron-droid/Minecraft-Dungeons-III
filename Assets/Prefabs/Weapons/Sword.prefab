@@ -100,7 +100,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3396206547223797488}
   - component: {fileID: 5366436442519177963}
-  - component: {fileID: 8183855584701254323}
   m_Layer: 0
   m_Name: Sword
   m_TagString: Untagged
@@ -137,29 +136,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sword
   statsTemplate: {fileID: 11400000, guid: d5494eb4132b0b8489197eada9261adc, type: 2}
-  damageTxt: {fileID: 0}
+  damageTxt: {fileID: 2681721544589908952, guid: 180a1c61020349d4d80dfac278d8cbb9, type: 3}
   visual: {fileID: 5266846106629865320}
-  model: {fileID: 5120519995702606399}
-  animator: {fileID: 8183855584701254323}
---- !u!95 &8183855584701254323
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5120519995702606399}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 71f8bba08162b3d4c91c983377309fb8, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  model: {fileID: 0}

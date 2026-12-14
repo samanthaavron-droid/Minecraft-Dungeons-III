@@ -20,12 +20,10 @@ MonoBehaviour:
   acceleration: 0
   deceleration: 0
   damage: 1
-  attackRadius: 50
-  canMove: 0
+  attackRadius: 10
   cooldown: 4
   layerMask: Player
   heal: 0
-  coins: 0
   itemName: 
   prefab: {fileID: 6155210341195307092, guid: 1fbadac89827ba44bb4e54f39d9d074b, type: 3}
   icon: {fileID: 0}

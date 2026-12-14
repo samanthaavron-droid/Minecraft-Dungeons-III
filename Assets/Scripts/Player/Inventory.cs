@@ -21,7 +21,7 @@ public class Inventory : MonoBehaviour
     }
     private void UpdateSlot(int lastSlot) //selecting the slot in game
     {
-        RemoveItemFromHands();
+        //RemoveItemFromHands();
 
         if (currentSlotN == lastSlot) return;
 

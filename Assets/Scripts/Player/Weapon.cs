@@ -10,7 +10,6 @@ public class Weapon : MonoBehaviour
     public Transform visual;
 
     public GameObject model;
-    public Animator animator;
     protected virtual void Awake()
     {
         if (statsTemplate != null)
@@ -53,7 +52,7 @@ public class Weapon : MonoBehaviour
         }
         return null;
     }
-    protected void Popup(Transform enemy, float damage)
+    public void Popup(Transform enemy, float damage)
     {
         Vector3 offset = new Vector3(enemy.position.x - 1f, enemy.position.y, enemy.position.z);
         GameObject text = Instantiate(damageTxt, offset, Quaternion.identity);
@@ -62,9 +61,7 @@ public class Weapon : MonoBehaviour
         txt.text = damage.ToString();
         text.transform.rotation = Quaternion.Euler(60f, 0f, 0f);
 
-        text.GetComponent<Disappeartxt>().text = damageTxt.GetComponent<TMP_Text>();
-       
-        
+        //text.GetComponent<Disappeartxt>().text = damageTxt.GetComponent<TMP_Text>();
     }
 
     protected Collider BowAttack(LayerMask layerMask)

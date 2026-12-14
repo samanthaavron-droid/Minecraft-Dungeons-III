@@ -7,7 +7,7 @@ public class Entity : MonoBehaviour
 {
     [SerializeField] private StatsTemplate statsTemplate;
     protected StatsRuntime statsRuntime;
-    public StatsRuntime GetStats { get { return statsRuntime; }set { statsRuntime = value; } }
+    public StatsRuntime GetStats { get { return statsRuntime; } set { statsRuntime = value; } }
     protected Rigidbody rb;
     [SerializeField] protected Image healthBar;
     protected virtual void Start()
@@ -37,7 +37,9 @@ public class Entity : MonoBehaviour
     public void TakeDamage(float damage)
     {
         statsRuntime.hp -= damage;
-        UIController.instance.HpUpdate(healthBar, statsRuntime);
+
+        if (UIController.instance != null)
+            UIController.instance.HpUpdate(healthBar, statsRuntime);
 
         Debug.Log(gameObject.name + "taken " + damage + " damage");
 

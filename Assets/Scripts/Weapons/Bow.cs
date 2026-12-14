@@ -51,7 +51,7 @@ public class Bow : Weapon
     {
         if (isHeld == true)
         {
-            strength += strengthPerSecond * Time.deltaTime;
+            strength = Mathf.Min(strength + strengthPerSecond * Time.deltaTime, 3f);
             if (temporaryMaxSpeed == 0)
             {
                 temporaryMaxSpeed = entity.GetStats.maxSpeed;
@@ -97,11 +97,19 @@ public class Bow : Weapon
         GameObject arrowObject = Instantiate(prefab, offset, entity.transform.rotation * Quaternion.Euler(90, 0, 0));
         Rigidbody rb = arrowObject.GetComponent<Rigidbody>();
         Arrow arrow = arrowObject.GetComponent<Arrow>();
+        arrow.bow = this;
 
         arrow.statsRuntime = new(statsTemplate);
         rb.AddForce(entity.transform.forward * strength, ForceMode.Impulse);
         strength = 0f;
 
         Debug.Log("arrow fired at: " + statsRuntime.layerMask);
+    }
+    private void OnDisable()
+    {
+        if (player == null) return; 
+
+        isHeld = false;
+        BowString(); // fires the arrow and restores walk speed
     }
 }

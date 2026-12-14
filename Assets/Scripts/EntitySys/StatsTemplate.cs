@@ -15,7 +15,6 @@ public class StatsTemplate : ScriptableObject
     [Header("Weapon stats")]
     public float damage;
     public float attackRadius;
-    public bool canMove;
     public float cooldown;
     public string layerMask;
     [Header("Item")]

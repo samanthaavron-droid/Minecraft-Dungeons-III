@@ -5,6 +5,7 @@ using static Unity.Collections.Unicode;
 
 public class PlayerBase : Entity
 {
+    private Animator animator;
     private Inventory inventory;
     private InventorySlot currentSlot => inventory.inventorySlots[inventory.currentSlotN]; //access to current slot
     public bool IsAttackHeld() => bowAttack.action.IsPressed();
@@ -22,9 +23,10 @@ public class PlayerBase : Entity
     protected void Awake()
     {
         inventory = GetComponent<Inventory>();
+        animator = GetComponent<Animator>();
 
-        SpawnWeapon(sword); 
-        SpawnWeapon(bow);
+        sword = SpawnWeapon(sword); 
+        bow = SpawnWeapon(bow);
     }
     protected override void Start()
     {
@@ -57,23 +59,26 @@ public class PlayerBase : Entity
     {
         if (sword == null) return;
 
-        sword.model.SetActive(true);
+        if (!sword.model.activeSelf)
+            sword.model.SetActive(true);
 
         //sword appearing in hands and then attacking, if there's an item then it dissapears
         //sword has a few different attacks
 
         sword.Attack();
-        sword.animator.SetTrigger("A");
-        if (sword.animator == null)
-            Debug.Log("sword animation is null");
 
-        //sword dissapearing once the attack ends
-
-
+        if (animator != null)
+        {
+            animator.ResetTrigger("Attack");
+            animator.SetTrigger("Attack");
+        }
     }
     private void BowAttack(bool hold)
     {
         if (bow == null) return;
+
+        if (hold && sword != null)
+            sword.model.SetActive(false);
 
         bow.model.SetActive(hold); // visible only while the attack button is held
     }
@@ -94,13 +99,14 @@ public class PlayerBase : Entity
     {
         //you have one potion that you use to heal
     }
-    private void SpawnWeapon(Weapon weapon)
+    private Weapon SpawnWeapon(Weapon weapon)
     {
         GameObject w = Instantiate(weapon.statsTemplate.prefab, inventory.arm.position, inventory.arm.rotation * weapon.statsTemplate.prefab.transform.rotation, inventory.arm);
 
-        weapon.model = w;
-        
+        Weapon spawned = w.GetComponent<Weapon>();
+        spawned.model = w;
         w.SetActive(false);
+        return spawned;
     }
     protected override void Die()
     {
