@@ -1,19 +1,16 @@
 using TMPro;
-using UnityEditor.Timeline.Actions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static Unity.Collections.Unicode;
 
 public class PlayerBase : Entity
 {
-    [SerializeField] private TextMeshProUGUI scoreText;
     private Inventory inventory;
     private InventorySlot currentSlot => inventory.inventorySlots[inventory.currentSlotN]; //access to current slot
     public bool IsAttackHeld() => bowAttack.action.IsPressed();
 
     public Weapon sword;
     public Weapon bow;
-
 
     [SerializeField] private InputActionReference moveDir;
     [SerializeField] private InputActionReference jump;
@@ -25,6 +22,9 @@ public class PlayerBase : Entity
     protected void Awake()
     {
         inventory = GetComponent<Inventory>();
+
+        SpawnWeapon(sword); 
+        SpawnWeapon(bow);
     }
     protected override void Start()
     {
@@ -37,6 +37,7 @@ public class PlayerBase : Entity
         if (bow != null)
             BowAttack(IsAttackHeld());
     }
+
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
@@ -56,16 +57,25 @@ public class PlayerBase : Entity
     {
         if (sword == null) return;
 
+        sword.model.SetActive(true);
+
         //sword appearing in hands and then attacking, if there's an item then it dissapears
         //sword has a few different attacks
-        
+
         sword.Attack();
+        sword.animator.SetTrigger("A");
+        if (sword.animator == null)
+            Debug.Log("sword animation is null");
 
         //sword dissapearing once the attack ends
+
+
     }
     private void BowAttack(bool hold)
     {
-        //bow appearing in hands and dissapearing after the attack
+        if (bow == null) return;
+
+        bow.model.SetActive(hold); // visible only while the attack button is held
     }
     private void Interact(InputAction.CallbackContext context)
     {
@@ -84,14 +94,13 @@ public class PlayerBase : Entity
     {
         //you have one potion that you use to heal
     }
-    public void AddScore(int score)
+    private void SpawnWeapon(Weapon weapon)
     {
-        statsRuntime.coins += score;
+        GameObject w = Instantiate(weapon.statsTemplate.prefab, inventory.arm.position, inventory.arm.rotation * weapon.statsTemplate.prefab.transform.rotation, inventory.arm);
 
-        if (scoreText != null)
-        {
-            scoreText.text = statsRuntime.coins.ToString("D3");
-        }
+        weapon.model = w;
+        
+        w.SetActive(false);
     }
     protected override void Die()
     {
@@ -121,11 +130,11 @@ public class PlayerBase : Entity
     }
     private void OnDisable()
     {
-        jump.action.canceled -= Jump;
-        swordAttack.action.canceled -= SwordAttack;
-        heal.action.canceled -= Heal;
-        interact.action.canceled -= Interact;
-        use.action.canceled -= Use;
+        jump.action.performed -= Jump;
+        swordAttack.action.performed -= SwordAttack;
+        heal.action.performed -= Heal;
+        interact.action.performed -= Interact;
+        use.action.performed -= Use;
         
 
         moveDir.action.Disable();

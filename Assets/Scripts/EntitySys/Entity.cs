@@ -37,7 +37,7 @@ public class Entity : MonoBehaviour
     public void TakeDamage(float damage)
     {
         statsRuntime.hp -= damage;
-        UpdateHP();
+        UIController.instance.HpUpdate(healthBar, statsRuntime);
 
         Debug.Log(gameObject.name + "taken " + damage + " damage");
 
@@ -45,14 +45,6 @@ public class Entity : MonoBehaviour
         {
             Die();
         }
-    }
-    private void UpdateHP()
-    {
-        if (healthBar != null)
-        {
-            healthBar.fillAmount = statsRuntime.hp / statsRuntime.maxhp;
-        }
-        //icon handlings in a separate script
     }
     protected virtual void Move(Vector2 input)
     {

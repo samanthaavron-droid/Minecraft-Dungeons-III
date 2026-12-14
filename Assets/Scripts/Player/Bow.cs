@@ -29,9 +29,9 @@ public class Bow : Weapon
         isHeld = false;
         BowString();
     }
-    protected override void Start()
+    protected override void Awake()
     {
-        base.Start();
+        base.Awake();
 
         player = entity.gameObject.GetComponent<PlayerBase>();
     }

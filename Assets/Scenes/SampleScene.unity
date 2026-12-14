@@ -1044,6 +1044,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d15deedc59fca1479e2ad3c730fafb0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fist
+  statsTemplate: {fileID: 0}
+  damageTxt: {fileID: 0}
+  visual: {fileID: 0}
+  model: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1576,7 +1580,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!54 &1224927841
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1831,7 +1835,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71d2d284714f5ba4dad2c42a088549b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemBody
-  statsTemplate: {fileID: 0}
+  statsTemplate: {fileID: 11400000, guid: a33afaf9a36e33648bf6b1d003c0317e, type: 2}
   player: {fileID: 0}
   visual: {fileID: 1923622440}
   attractStrength: 20

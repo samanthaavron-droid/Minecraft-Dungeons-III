@@ -4,9 +4,12 @@ public class Sword : Weapon
 {
     public override void Attack()
     {
+        if (statsRuntime == null)
+            statsRuntime = new(statsTemplate);
+
         Collider[] hits = OverlapCircleAllCheck(LayerMask.GetMask(statsRuntime.layerMask));
 
-        if (hits.Length > 0)
+        if (hits != null && hits.Length > 0)
         {
             foreach (Collider hit in hits)
             {
@@ -30,5 +33,10 @@ public class Sword : Weapon
             return hits[0];
         }
         return null;
+    }
+    [ContextMenu("Disspaer")]
+    public void Dissapear()
+    {
+        gameObject.SetActive(false);
     }
 }

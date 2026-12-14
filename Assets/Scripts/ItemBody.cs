@@ -12,6 +12,8 @@ public class ItemBody : MonoBehaviour
     [SerializeField] private float pickUpDistance = 1.5f;
     [SerializeField] private float rotateSpeed = 45f;
     private float angle;
+    private bool collected;
+    Inventory inv = new();
     void Start()
     {
         if (rb == null)
@@ -37,32 +39,41 @@ public class ItemBody : MonoBehaviour
         if (visual != null)
             visual.Rotate(0f, rotateSpeed * Time.deltaTime, 0f, Space.World);
     }
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            rb.useGravity = false;
-            player = other.gameObject;
-            attract = true;
-        }
-    }
     private void AddToInventory()
     {
-        if (Vector3.Distance(transform.position, player.transform.position) < pickUpDistance)
-        {
-            Inventory inv = player.GetComponent<Inventory>();
-            if (inv.FreeSlots() == true)
-            {
-                inv.AddItem(statsTemplate);
+        if (collected) return;
 
-                Destroy(gameObject);
-            }
-            else
-            {
-                attract = false;
-                rb.useGravity = true;
-            }
+        if (Vector3.Distance(transform.position, player.transform.position) >= pickUpDistance)
+            return;
+
+        if (inv == null)
+            inv = player.GetComponentInParent<Inventory>();
+
+        if (inv == null)
+        {
+            return;
         }
+
+        if (inv.FreeSlots())
+        {
+            collected = true;
+            inv.AddItem(statsTemplate);
+            Destroy(gameObject);
+        }
+        else
+        {
+            attract = false;
+            rb.useGravity = true;
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (collected || !other.CompareTag("Player")) return;
+
+        rb.useGravity = false;
+        player = other.gameObject;
+        attract = true;
     }
     private void AttractToPlayer()
     {

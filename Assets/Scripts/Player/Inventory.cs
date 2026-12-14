@@ -40,11 +40,6 @@ public class Inventory : MonoBehaviour
     }
     public void AddItem(StatsTemplate itemStats) //adding object to a free slot in inventory
     {
-        if (itemStats.weapon != null)
-        {
-            //adding a new weapon to the player, currently there's no difference between bow and sword but there is
-        }
-
         if (inventorySlots[currentSlotN].statsRuntime == null) //checks if a current slot is free
         {
             inventorySlots[currentSlotN].statsRuntime = new(itemStats);

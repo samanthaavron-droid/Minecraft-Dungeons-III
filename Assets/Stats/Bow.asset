@@ -25,7 +25,6 @@ MonoBehaviour:
   cooldown: 1
   layerMask: Enemy
   heal: 0
-  coins: 0
   itemName: 
-  prefab: {fileID: 6155210341195307092, guid: 1fbadac89827ba44bb4e54f39d9d074b, type: 3}
+  prefab: {fileID: 8558330321045725303, guid: 0ef2aeaf6d6423346b18a095ddd9a74e, type: 3}
   icon: {fileID: 0}
