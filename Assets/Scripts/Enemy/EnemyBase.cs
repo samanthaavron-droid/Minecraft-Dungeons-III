@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class EnemyBase : Entity
 {
+    [SerializeField] private Weapon weapon;
     protected override void Update()
     {
         if (statsRuntime == null) return;
@@ -13,6 +14,16 @@ public class EnemyBase : Entity
         base.FixedUpdate();
 
         ScanForPathfinding();
+
+        if (weapon != null)
+        {
+            Collider collider = weapon.AttackCheck();
+            if (collider != null)
+            {
+                AdjustRotation(collider);
+                weapon.Attack();
+            }
+        }
     }
     private void ScanForPathfinding()
     {
@@ -32,6 +43,11 @@ public class EnemyBase : Entity
             }
             //passing target to pathfinding
         }
+    }
+    private void AdjustRotation(Collider player)
+    {
+        Vector3 direction = new Vector3(player.transform.position.x - transform.position.x, 0f, player.transform.position.z - transform.position.z);
+        transform.rotation = Quaternion.LookRotation(direction);
     }
     private static readonly Vector2[] Directions =
     {

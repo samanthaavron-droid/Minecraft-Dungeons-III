@@ -25,5 +25,6 @@ MonoBehaviour:
   cooldown: 0
   heal: 1
   coins: 1
-  isWeapon: 0
   itemName: Potion of nothing
+  prefab: {fileID: 5766918651974720810, guid: 323efcca4a51c174882b551115c63d01, type: 3}
+  icon: {fileID: 0}

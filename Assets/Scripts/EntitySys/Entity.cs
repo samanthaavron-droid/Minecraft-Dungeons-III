@@ -7,14 +7,12 @@ public class Entity : MonoBehaviour
 {
     [SerializeField] private StatsTemplate statsTemplate;
     protected StatsRuntime statsRuntime;
-    public StatsRuntime GetStats { get { return statsRuntime; } }
+    public StatsRuntime GetStats { get { return statsRuntime; } set { statsRuntime = value; } }
     protected Rigidbody rb;
-    protected Inventory inventory;
     [SerializeField] protected Image healthBar;
-    void Start()
+    protected virtual void Start()
     {
         rb = GetComponent<Rigidbody>();
-        inventory = GetComponent<Inventory>();
 
         if (statsTemplate != null)
             statsRuntime = new(statsTemplate);
@@ -39,20 +37,15 @@ public class Entity : MonoBehaviour
     public void TakeDamage(float damage)
     {
         statsRuntime.hp -= damage;
-        UpdateHP();
+
+        if (UIController.instance != null)
+            UIController.instance.HpUpdate(healthBar, statsRuntime);
 
         Debug.Log(gameObject.name + "taken " + damage + " damage");
 
         if (statsRuntime.hp <= 0)
         {
             Die();
-        }
-    }
-    private void UpdateHP()
-    {
-        if (healthBar != null)
-        {
-            healthBar.fillAmount = statsRuntime.hp / statsRuntime.maxhp;
         }
     }
     protected virtual void Move(Vector2 input)
@@ -65,7 +58,7 @@ public class Entity : MonoBehaviour
         {
             statsRuntime.movementDir = input.normalized;
             float rotation = Mathf.Atan2(statsRuntime.movementDir.x, statsRuntime.movementDir.y) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(0f, rotation, 0f);
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0f, rotation, 0f), 10f * Time.deltaTime);
         }
 
         float rate = moving ? statsRuntime.accerelation : statsRuntime.deceleration;
@@ -76,11 +69,11 @@ public class Entity : MonoBehaviour
         rb.linearVelocity = new Vector3(statsRuntime.movementDir.x * statsRuntime.currentSpeed, rb.linearVelocity.y, statsRuntime.movementDir.y * statsRuntime.currentSpeed);
     }
     protected virtual void Roll() { }
-    protected virtual void Attack()
+    protected virtual void Attack() { }
+    protected virtual void Die()
     {
-        Debug.Log("I attacked");
+        Destroy(gameObject);
     }
-    protected virtual void Die() { }
     private void OnCollisionEnter(Collision collision) //determines the distance from center of the object to the floor for jumps
     {
         if (statsRuntime == null) return;
