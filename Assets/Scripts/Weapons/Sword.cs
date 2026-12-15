@@ -4,6 +4,7 @@ public class Sword : Weapon
 {
     public override void Attack()
     {
+        if (statsRuntime == null || entity == null) return;
         if (statsRuntime.cooldown > 0) return;
 
         Collider[] hits = OverlapCircleAllCheck(LayerMask.GetMask(statsRuntime.layerMask));
@@ -12,11 +13,14 @@ public class Sword : Weapon
         {
             foreach (Collider hit in hits)
             {
+                Entity target = hit.GetComponentInParent<Entity>();
+                if (target == null) continue;
+
                 Vector3 toTarget = hit.transform.position - transform.position;
 
                 if (Vector3.Angle(entity.transform.forward, toTarget) <= 50)
                 {
-                    hit.GetComponent<Entity>().TakeDamage(statsRuntime.damage); // target is inside the arc
+                    target.TakeDamage(statsRuntime.damage); // target is inside the arc
                     Popup(hit.transform, statsRuntime.damage);
                 }
             }

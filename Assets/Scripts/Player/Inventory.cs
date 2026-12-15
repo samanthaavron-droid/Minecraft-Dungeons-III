@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using static UnityEngine.Rendering.DebugUI;
 public class Inventory : MonoBehaviour
 {
     [field: SerializeField] public List<InventorySlot> inventorySlots { get; private set; }
@@ -144,6 +143,8 @@ public class Inventory : MonoBehaviour
         int lastSlot = currentSlotN;
 
         int index = ctx.action.GetBindingIndexForControl(ctx.control);
+        if (index < 0 || index >= inventorySlots.Count) return;
+
         currentSlotN = index;
 
         Debug.Log("current slot:" +currentSlotN);

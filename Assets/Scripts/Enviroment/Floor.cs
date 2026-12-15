@@ -12,6 +12,8 @@ public class Floor : MonoBehaviour
     }
     void Update()
     {
+        if (statsRuntime == null) return;
+
         if (statsRuntime.cooldownTimer > 0)
         {
             statsRuntime.cooldownTimer -= Time.deltaTime;
@@ -19,7 +21,7 @@ public class Floor : MonoBehaviour
     }
     private void OnCollisionStay(Collision collision)
     {
-        if (isLava == false) return;
+        if (isLava == false || statsRuntime == null) return;
 
         Entity entity = collision.collider.GetComponent<Entity>();
         if (entity != null)

@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class Bow : Weapon
 {
@@ -13,6 +12,7 @@ public class Bow : Weapon
     [HideInInspector] public bool isHeld;
     public override void Attack() //for enemies
     {
+        if (statsRuntime == null) return;
         if (statsRuntime.cooldown > 0) return;
         if (player != null) return;
 
@@ -33,7 +33,8 @@ public class Bow : Weapon
     {
         base.Awake();
 
-        player = entity.gameObject.GetComponent<PlayerBase>();
+        if (entity != null)
+            player = entity.GetComponent<PlayerBase>();
     }
 
     public override void Update()
@@ -49,6 +50,8 @@ public class Bow : Weapon
     }
     private void BowString()
     {
+        if (entity == null || entity.GetStats == null) return;
+
         if (isHeld == true)
         {
             strength = Mathf.Min(strength + strengthPerSecond * Time.deltaTime, 3f);
@@ -92,6 +95,8 @@ public class Bow : Weapon
     private void FireArrow()
     {
         isAttackReleased = false;
+        if (prefab == null || statsTemplate == null) return;
+
         Vector3 offset = entity.transform.TransformPoint(new Vector3(0, 0, 1f));
 
         GameObject arrowObject = Instantiate(prefab, offset, entity.transform.rotation * Quaternion.Euler(90, 0, 0));

@@ -8,14 +8,16 @@ public class Arrow : MonoBehaviour
     {
         if (other.isTrigger) return;
 
-        if (other.CompareTag(statsRuntime.layerMask))
+        if (statsRuntime != null && other.CompareTag(statsRuntime.layerMask))
         {
-            other.gameObject.GetComponent<Entity>().TakeDamage(statsRuntime.damage);
+            Entity target = other.GetComponentInParent<Entity>();
+            if (target != null)
+            {
+                target.TakeDamage(statsRuntime.damage);
 
-            if (bow != null)
-                bow.Popup(other.transform, statsRuntime.damage);
-
-            Destroy(gameObject);
+                if (bow != null)
+                    bow.Popup(other.transform, statsRuntime.damage);
+            }
         }
         Destroy(gameObject);
     }

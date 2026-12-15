@@ -4,15 +4,19 @@ public class Fist : Weapon
 {
     public override void Attack()
     {
+        if (statsRuntime == null) return;
         if (statsRuntime.cooldown > 0) return;
 
         Collider hit = AttackCheck();
 
         if (hit != null)
         {
-            Entity target = hit.GetComponent<Entity>();
-            Popup(hit.transform, statsRuntime.damage);
-            target.TakeDamage(statsRuntime.damage);
+            Entity target = hit.GetComponentInParent<Entity>();
+            if (target != null)
+            {
+                Popup(hit.transform, statsRuntime.damage);
+                target.TakeDamage(statsRuntime.damage);
+            }
         }
 
         statsRuntime.cooldown = statsRuntime.cooldownTimer;

@@ -20,7 +20,10 @@ public class Weapon : MonoBehaviour
     public virtual void Update()
     {
         if (statsRuntime == null)
+        {
+            if (statsTemplate == null) return;
             statsRuntime = new(statsTemplate);
+        }
 
         if( statsRuntime.cooldown > 0)
         {
@@ -42,6 +45,7 @@ public class Weapon : MonoBehaviour
     }
     protected Collider[] OverlapCircleAllCheck(LayerMask layerMask)
     {
+        if (statsRuntime == null) return null;
 
         Collider[] hits = Physics.OverlapSphere(transform.position, statsRuntime.attackRadius, layerMask);
 
@@ -53,6 +57,8 @@ public class Weapon : MonoBehaviour
     }
     public void Popup(Transform enemy, float damage)
     {
+        if (damageTxt == null) return;
+
         Vector3 offset = new Vector3(enemy.position.x - 1f, enemy.position.y, enemy.position.z);
         GameObject text = Instantiate(damageTxt, offset, Quaternion.identity);
         
@@ -65,6 +71,8 @@ public class Weapon : MonoBehaviour
 
     protected Collider BowAttack(LayerMask layerMask)
     {
+        if (statsRuntime == null || entity == null) return null;
+
         RaycastHit hit;
         if (Physics.Raycast(entity.transform.position, entity.transform.forward, out hit, statsRuntime.attackRadius, layerMask)) return hit.collider;
         return null;

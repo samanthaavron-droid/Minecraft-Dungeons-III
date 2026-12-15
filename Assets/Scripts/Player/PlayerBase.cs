@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static Unity.Collections.Unicode;
+using UnityEngine.SceneManagement;
 
 public class PlayerBase : Entity
 {
@@ -69,7 +69,7 @@ public class PlayerBase : Entity
         }
 
 
-        if (sword.statsRuntime.cooldown > 0)
+        if (sword.statsRuntime == null || sword.statsRuntime.cooldown > 0)
             return;
 
         sword.Attack();
@@ -95,8 +95,8 @@ public class PlayerBase : Entity
     }
     public void RemoveWeaponFromHands()
     {
-        sword.model.SetActive(false);
-        bow.model.SetActive(false);
+        if (sword != null) sword.model.SetActive(false);
+        if (bow != null) bow.model.SetActive(false);
         inHands = false;
     }
     private void Interact(InputAction.CallbackContext context)
@@ -118,9 +118,22 @@ public class PlayerBase : Entity
     }
     private Weapon SpawnWeapon(Weapon weapon)
     {
+        if (weapon == null || weapon.statsTemplate == null || weapon.statsTemplate.prefab == null
+            || inventory == null || inventory.arm == null)
+        {
+            Debug.LogWarning(name + ": weapon not spawned, check Inspector references");
+            return null;
+        }
+
         GameObject w = Instantiate(weapon.statsTemplate.prefab, inventory.arm.position, inventory.arm.rotation * weapon.statsTemplate.prefab.transform.rotation, inventory.arm);
 
         Weapon spawned = w.GetComponent<Weapon>();
+        if (spawned == null)
+        {
+            Debug.LogWarning(w.name + " prefab has no Weapon component");
+            Destroy(w);
+            return null;
+        }
         spawned.model = w;
         w.SetActive(false);
         return spawned;
@@ -130,9 +143,6 @@ public class PlayerBase : Entity
         //temporary script that exits the game upon death
         //gamestate variable = false
         Debug.Log("player died");
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPaused = true;
-#endif
 
     }
     private void OnEnable()
