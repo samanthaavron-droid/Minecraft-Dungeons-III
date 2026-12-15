@@ -68,8 +68,9 @@ public class PlayerBase : Entity
             inventory.RemoveItemFromHands();
         }
 
-        //sword appearing in hands and then attacking, if there's an item then it dissapears
-        //sword has a few different attacks
+
+        if (sword.statsRuntime.cooldown > 0)
+            return;
 
         sword.Attack();
 

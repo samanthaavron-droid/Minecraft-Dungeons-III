@@ -3,12 +3,11 @@ using UnityEngine;
 
 public class Weapon : MonoBehaviour
 {
-    protected StatsRuntime statsRuntime;
+    [HideInInspector] public StatsRuntime statsRuntime { get; private set; }
     public StatsTemplate statsTemplate;
     public GameObject damageTxt;
     protected Entity entity;
     public Transform visual;
-
     public GameObject model;
     protected virtual void Awake()
     {

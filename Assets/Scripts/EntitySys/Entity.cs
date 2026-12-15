@@ -36,6 +36,8 @@ public class Entity : MonoBehaviour
     }
     public void TakeDamage(float damage)
     {
+        if (statsRuntime == null) return;
+
         statsRuntime.hp -= damage;
 
         if (UIController.instance != null)
