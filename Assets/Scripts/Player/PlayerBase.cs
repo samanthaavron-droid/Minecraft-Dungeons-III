@@ -13,6 +13,8 @@ public class PlayerBase : Entity
     public Weapon sword;
     public Weapon bow;
 
+    [HideInInspector] public bool inHands {  get; set; }
+
     [SerializeField] private InputActionReference moveDir;
     [SerializeField] private InputActionReference jump;
     [SerializeField] private InputActionReference swordAttack;
@@ -60,7 +62,11 @@ public class PlayerBase : Entity
         if (sword == null) return;
 
         if (!sword.model.activeSelf)
+        {
             sword.model.SetActive(true);
+            inHands = true;
+            inventory.RemoveItemFromHands();
+        }
 
         //sword appearing in hands and then attacking, if there's an item then it dissapears
         //sword has a few different attacks
@@ -78,9 +84,19 @@ public class PlayerBase : Entity
         if (bow == null) return;
 
         if (hold && sword != null)
+        {
             sword.model.SetActive(false);
+            inHands = true;
+            inventory.RemoveItemFromHands();
+        }
 
         bow.model.SetActive(hold); // visible only while the attack button is held
+    }
+    public void RemoveWeaponFromHands()
+    {
+        sword.model.SetActive(false);
+        bow.model.SetActive(false);
+        inHands = false;
     }
     private void Interact(InputAction.CallbackContext context)
     {

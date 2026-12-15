@@ -21,7 +21,7 @@ public class Inventory : MonoBehaviour
     }
     private void UpdateSlot(int lastSlot) //selecting the slot in game
     {
-        //RemoveItemFromHands();
+        RemoveItemFromHands();
 
         if (currentSlotN == lastSlot) return;
 
@@ -35,7 +35,8 @@ public class Inventory : MonoBehaviour
     {
         foreach (InventorySlot slot in inventorySlots)
         {
-            slot.itemInHands.SetActive(false);
+            if (slot.itemInHands != null)
+                slot.itemInHands.SetActive(false);
         }
     }
     public void AddItem(StatsTemplate itemStats) //adding object to a free slot in inventory
@@ -54,12 +55,18 @@ public class Inventory : MonoBehaviour
                     inventorySlots[i].statsRuntime = new(itemStats);
                     inventorySlots[i].statsTemplate = itemStats;
                     PrintItem(i);
+                    break;
                 }
             }
         }
     }
     private void PrintItem(int slot) //prints an icon when an obejct is added to the inventory
     {
+        if (player.inHands)
+        {
+            player.RemoveWeaponFromHands();
+        }
+
         if (inventorySlots[slot].statsRuntime.prefab == null) //failsafe
         {
             Debug.Log("No prefab of inventory icon for an item"); 
@@ -158,8 +165,8 @@ public class Inventory : MonoBehaviour
         slotNumber.Disable();
         drop.action.Disable();
 
-        slotNumber.canceled -= OnSelect;
-        drop.action.canceled -= DropItem;
+        slotNumber.performed -= OnSelect;
+        drop.action.performed -= DropItem;
     }
 }
 [System.Serializable]

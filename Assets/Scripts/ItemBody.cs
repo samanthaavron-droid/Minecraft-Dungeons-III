@@ -11,9 +11,8 @@ public class ItemBody : MonoBehaviour
     [SerializeField] private float attractStrength = 20f;
     [SerializeField] private float pickUpDistance = 1.5f;
     [SerializeField] private float rotateSpeed = 45f;
-    private float angle;
     private bool collected;
-    Inventory inv = new();
+    private Inventory inv;
     void Start()
     {
         if (rb == null)
