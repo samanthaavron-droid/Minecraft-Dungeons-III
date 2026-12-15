@@ -27,7 +27,7 @@ public class UIController : MonoBehaviour
     }
     public void HpUpdate(Image healthbar, StatsRuntime stats)
     {
-        if (healthbar != null || stats != null)
+        if (healthbar != null && stats != null)
         {
             healthbar.fillAmount = stats.hp / stats.maxhp;
         }
