@@ -18,6 +18,7 @@ public class Inventory : MonoBehaviour
     {
         player = GetComponent<PlayerBase>();
     }
+    //FIX slot selection
     private void UpdateSlot(int lastSlot) //selecting the slot in game
     {
         RemoveItemFromHands();
