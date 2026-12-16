@@ -9,14 +9,15 @@ public class PlayerBase : Entity
     private Inventory inventory;
     private InventorySlot currentSlot => inventory.inventorySlots[inventory.currentSlotN]; //access to current slot
     public bool IsAttackHeld() => bowAttack.action.IsPressed();
-
+    public bool RollMovement() => statsRuntime.rollTimer > 0f;
+    private Vector3 rollDir;
     public Weapon sword;
     public Weapon bow;
-
     [HideInInspector] public bool inHands {  get; set; }
 
     [SerializeField] private InputActionReference moveDir;
     [SerializeField] private InputActionReference jump;
+    [SerializeField] private InputActionReference roll;
     [SerializeField] private InputActionReference swordAttack;
     [SerializeField] private InputActionReference bowAttack;
     [SerializeField] private InputActionReference interact;
@@ -26,6 +27,7 @@ public class PlayerBase : Entity
     {
         inventory = GetComponent<Inventory>();
         animator = GetComponent<Animator>();
+        player = this;
 
         sword = SpawnWeapon(sword); 
         bow = SpawnWeapon(bow);
@@ -46,8 +48,14 @@ public class PlayerBase : Entity
     {
         base.FixedUpdate();
 
-        Vector2 input = moveDir.action.ReadValue<Vector2>();
-        Move(input);
+        if (RollMovement())
+        {
+            float speed = statsRuntime.rollLength / statsRuntime.rollDur;
+            rb.linearVelocity = new Vector3(rollDir.x * speed, rb.linearVelocity.y, rollDir.z * speed);
+            statsRuntime.rollTimer -= Time.fixedDeltaTime;
+        }
+
+        Move(moveDir.action.ReadValue<Vector2>());
     }
     private void Jump(InputAction.CallbackContext context)
     {
@@ -55,11 +63,26 @@ public class PlayerBase : Entity
         if (statsRuntime.isGrounded == true)
         {
             rb.AddForce(Vector3.up * statsRuntime.jumpHeight, ForceMode.Impulse);
+            //animation
+        }
+    }
+    private void Roll(InputAction.CallbackContext context)
+    {
+        if (RollMovement()) return;
+
+        rollDir = transform.forward;
+        statsRuntime.rollTimer = statsRuntime.rollDur;
+
+        if (animator != null)
+        {
+            animator.ResetTrigger("Roll");
+            animator.SetTrigger("Roll");
         }
     }
     private void SwordAttack(InputAction.CallbackContext context)
     {
         if (sword == null) return;
+        if (RollMovement()) return;
 
         if (!sword.model.activeSelf)
         {
@@ -83,6 +106,7 @@ public class PlayerBase : Entity
     private void BowAttack(bool hold)
     {
         if (bow == null) return;
+        if (RollMovement()) return;
 
         if (hold && sword != null)
         {
@@ -154,12 +178,14 @@ public class PlayerBase : Entity
         heal.action.Enable();
         interact.action.Enable();
         use.action.Enable();
+        roll.action.Enable();
 
         jump.action.performed += Jump;
         swordAttack.action.performed += SwordAttack;
         heal.action.performed += Heal;
         interact.action.performed += Interact;
         use.action.performed += Use;
+        roll.action.performed += Roll;
     }
     private void OnDisable()
     {
@@ -168,6 +194,7 @@ public class PlayerBase : Entity
         heal.action.performed -= Heal;
         interact.action.performed -= Interact;
         use.action.performed -= Use;
+        roll.action.performed -= Roll;
         
 
         moveDir.action.Disable();
@@ -177,5 +204,6 @@ public class PlayerBase : Entity
         heal.action.Disable();
         interact.action.Disable();
         use.action.Disable();
+        roll.action.Disable();
     }
 }

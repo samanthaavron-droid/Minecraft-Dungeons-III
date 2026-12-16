@@ -5,6 +5,7 @@ public class StatsRuntime
     public float hp { get; set; }
     public float maxhp { get; set; }
     public float jumpHeight { get; set; }
+    public float rollLength { get; set; }
     public float maxSpeed { get; set; }
     public float currentSpeed { get; set; }
     public float accerelation { get; set; }
@@ -12,6 +13,9 @@ public class StatsRuntime
     public Vector3 movementDir { get; set; }
     public bool isGrounded { get; set; }
     public float distanceToGround { get; set; }
+    public float rollTimer { get; set; }
+    public float rollDur {  get; set; }
+
 
     public float scanRadius { get; set; }
     public float goForAttackRadius { get; set; }
@@ -46,5 +50,7 @@ public class StatsRuntime
         prefab = s.prefab;
         icon = s.icon;
         layerMask = s.layerMask;
+        rollLength = s.rollLength;
+        rollDur = s.rollDur;
     }
 }

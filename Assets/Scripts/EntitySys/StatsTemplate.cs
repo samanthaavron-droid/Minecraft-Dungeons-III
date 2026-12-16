@@ -8,6 +8,8 @@ public class StatsTemplate : ScriptableObject
     public float hp;
     public float maxSpeed;
     public float jumpHeight;
+    public float rollLength;
+    public float rollDur; //equals to rolling animation lengths
     public float scanRadius;
     public float goForAttackRadius;
     public float acceleration;

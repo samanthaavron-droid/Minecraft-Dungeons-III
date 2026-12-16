@@ -920,6 +920,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: -4090225696740746782, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 5821099172305641319, guid: bdd399241bc8e104682e5b7cb9637ac2, type: 3}
+      propertyPath: roll
+      value: 
+      objectReference: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 5821099172305641319, guid: bdd399241bc8e104682e5b7cb9637ac2, type: 3}
       propertyPath: sword
       value: 
       objectReference: {fileID: 5366436442519177963, guid: 9bdf4b3da5bddf946848273bf98e3d7f, type: 3}

@@ -8,6 +8,7 @@ public class Entity : MonoBehaviour
     protected StatsRuntime statsRuntime;
     public StatsRuntime GetStats { get { return statsRuntime; } set { statsRuntime = value; } }
     protected Rigidbody rb;
+    protected PlayerBase player;
     [SerializeField] protected Image healthBar;
     protected virtual void Start()
     {
@@ -53,6 +54,8 @@ public class Entity : MonoBehaviour
     {
         if (statsRuntime == null) return;
 
+        if (player != null && player.RollMovement()) return;
+
         bool moving = input.sqrMagnitude > 0.01f;
 
         if (moving)
@@ -69,7 +72,6 @@ public class Entity : MonoBehaviour
 
         rb.linearVelocity = new Vector3(statsRuntime.movementDir.x * statsRuntime.currentSpeed, rb.linearVelocity.y, statsRuntime.movementDir.y * statsRuntime.currentSpeed);
     }
-    protected virtual void Roll() { }
     protected virtual void Attack() { }
     protected virtual void Die()
     {
