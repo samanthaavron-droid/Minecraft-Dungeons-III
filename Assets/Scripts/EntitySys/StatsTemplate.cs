@@ -15,13 +15,10 @@ public class StatsTemplate : ScriptableObject
     [Header("Weapon stats")]
     public float damage;
     public float attackRadius;
-    public bool canMove;
     public float cooldown;
-    public bool isWeapon;
     public string layerMask;
     [Header("Item")]
     public float heal;
-    public int coins;
     public string itemName;
     public GameObject prefab;
     public GameObject icon;
