@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -105,10 +105,10 @@ TextureImporter:
       name: M6BO_UI_MD2_0
       rect:
         serializedVersion: 2
-        x: 63
-        y: 793
-        width: 92
-        height: 224
+        x: 64
+        y: 794
+        width: 90
+        height: 222
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -127,12 +127,12 @@ TextureImporter:
       name: M6BO_UI_MD2_1
       rect:
         serializedVersion: 2
-        x: 210
-        y: 826
-        width: 232
-        height: 192
+        x: 211
+        y: 827
+        width: 230
+        height: 190
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -149,12 +149,12 @@ TextureImporter:
       name: M6BO_UI_MD2_2
       rect:
         serializedVersion: 2
-        x: 490
-        y: 808
-        width: 208
-        height: 208
+        x: 491
+        y: 809
+        width: 206
+        height: 206
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -171,12 +171,12 @@ TextureImporter:
       name: M6BO_UI_MD2_3
       rect:
         serializedVersion: 2
-        x: 751
-        y: 768
-        width: 182
-        height: 252
+        x: 752
+        y: 769
+        width: 180
+        height: 250
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -193,12 +193,12 @@ TextureImporter:
       name: M6BO_UI_MD2_4
       rect:
         serializedVersion: 2
-        x: 988
-        y: 798
-        width: 202
-        height: 220
+        x: 989
+        y: 799
+        width: 200
+        height: 218
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -215,12 +215,12 @@ TextureImporter:
       name: M6BO_UI_MD2_5
       rect:
         serializedVersion: 2
-        x: 1235
-        y: 779
-        width: 242
-        height: 242
+        x: 1236
+        y: 780
+        width: 240
+        height: 240
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -237,12 +237,12 @@ TextureImporter:
       name: M6BO_UI_MD2_6
       rect:
         serializedVersion: 2
-        x: 1522
-        y: 654
-        width: 318
-        height: 379
+        x: 1523
+        y: 655
+        width: 316
+        height: 377
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -259,12 +259,12 @@ TextureImporter:
       name: M6BO_UI_MD2_7
       rect:
         serializedVersion: 2
-        x: 73
-        y: 434
-        width: 201
-        height: 271
+        x: 74
+        y: 435
+        width: 199
+        height: 269
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -281,12 +281,12 @@ TextureImporter:
       name: M6BO_UI_MD2_8
       rect:
         serializedVersion: 2
-        x: 317
-        y: 391
-        width: 282
-        height: 322
+        x: 318
+        y: 392
+        width: 280
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -303,12 +303,12 @@ TextureImporter:
       name: M6BO_UI_MD2_9
       rect:
         serializedVersion: 2
-        x: 647
-        y: 398
-        width: 277
-        height: 289
+        x: 648
+        y: 399
+        width: 275
+        height: 287
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -325,12 +325,12 @@ TextureImporter:
       name: M6BO_UI_MD2_10
       rect:
         serializedVersion: 2
-        x: 980
-        y: 398
-        width: 277
-        height: 289
+        x: 981
+        y: 399
+        width: 275
+        height: 287
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -347,12 +347,12 @@ TextureImporter:
       name: M6BO_UI_MD2_11
       rect:
         serializedVersion: 2
-        x: 1302
-        y: 296
-        width: 326
-        height: 340
+        x: 1303
+        y: 297
+        width: 324
+        height: 338
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -369,12 +369,12 @@ TextureImporter:
       name: M6BO_UI_MD2_12
       rect:
         serializedVersion: 2
-        x: 26
+        x: 27
         y: 72
-        width: 307
+        width: 304
         height: 277
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -391,12 +391,12 @@ TextureImporter:
       name: M6BO_UI_MD2_13
       rect:
         serializedVersion: 2
-        x: 362
+        x: 363
         y: 43
-        width: 1521
+        width: 1519
         height: 152
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -413,12 +413,12 @@ TextureImporter:
       name: M6BO_UI_MD2_14
       rect:
         serializedVersion: 2
-        x: 378
-        y: 313
-        width: 303
-        height: 33
+        x: 380
+        y: 314
+        width: 300
+        height: 31
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -435,12 +435,12 @@ TextureImporter:
       name: M6BO_UI_MD2_15
       rect:
         serializedVersion: 2
-        x: 903
-        y: 313
-        width: 302
-        height: 33
+        x: 904
+        y: 314
+        width: 301
+        height: 31
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -457,12 +457,12 @@ TextureImporter:
       name: M6BO_UI_MD2_16
       rect:
         serializedVersion: 2
-        x: 520
-        y: 228
-        width: 12
-        height: 24
+        x: 522
+        y: 229
+        width: 9
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -479,12 +479,12 @@ TextureImporter:
       name: M6BO_UI_MD2_17
       rect:
         serializedVersion: 2
-        x: 818
-        y: 228
-        width: 11
-        height: 24
+        x: 819
+        y: 229
+        width: 9
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -501,12 +501,12 @@ TextureImporter:
       name: M6BO_UI_MD2_18
       rect:
         serializedVersion: 2
-        x: 1115
-        y: 228
-        width: 11
-        height: 24
+        x: 1116
+        y: 229
+        width: 9
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -523,12 +523,12 @@ TextureImporter:
       name: M6BO_UI_MD2_19
       rect:
         serializedVersion: 2
-        x: 1423
-        y: 228
-        width: 11
-        height: 24
+        x: 1424
+        y: 229
+        width: 9
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -545,12 +545,12 @@ TextureImporter:
       name: M6BO_UI_MD2_20
       rect:
         serializedVersion: 2
-        x: 1720
-        y: 228
-        width: 11
-        height: 24
+        x: 1721
+        y: 229
+        width: 9
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
